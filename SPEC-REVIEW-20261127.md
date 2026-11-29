@@ -59,7 +59,7 @@ COPR 构建。当前子包已有 exact EVR 约束；不因本次修复修改 SON
 原生 override 工具、RPM buildroot 的严格 `%check`、最终镜像中编译后的
 `away=['XF86Away']` 与背景默认值均通过。实际 binary RPM SHA-256 为
 `4a292037c9cf2d0a742da489d1f40d06d855f176c399c67d1a1185fe67f27f20`。
-本次原生验证使用临时 `6.0.13-1.1.remix1.fc45`，与维护者 `6.0.13-2` 使用同一
+该次原生验证使用临时 `6.0.13-1.1.remix1.fc45`，与维护者 `6.0.13-2` 使用同一
 XML 补丁和严格检查；没有声称维护者版本已在 COPR 构建，也没有用 compose 成功
 代替桌面登录或安装验收。
 
@@ -102,7 +102,7 @@ policy、程序和服务。没有将规则移入有效目录或扩大无密码�
 实际 Fedora 45 RPM 宏将 build_cxxflags 传给 CXXFLAGS；显式 CMAKE_CXX_FLAGS 会
 覆盖这条路径。dde-shell 上游还启用了 -Werror，因此保留原 deprecation suppression。
 11 个 SPEC 的变更均限于 Release、flags 行和 changelog；没有关闭 LTO 或放宽全局警告。
-**这 11 个包尚未重新编译，需要按维护者的 COPR 自测结果继续确认。**
+初审时这 11 个包尚未重新编译。后续 Fedora 45 原生构建的结果记录在文末。
 
 ## 尚未确认的故障
 
@@ -119,3 +119,22 @@ compiler flags 提交可独立自测；若恢复 Fedora 参数暴露新的真实
 
 SELinux 保持 Enforcing。新的 ISO 桌面与加密安装结果由 ISO-Build 的真实 VM 报告
 另行记录，不以静态 SPEC 审查或容器探针代替。
+
+## 2026-11-29 本机 Fedora 45 验证
+
+固定源码提交 `8ea86ff538fb16626a7cd692049124a122d014bb`，在 Fedora 45 x86_64
+容器中原生构建本 PR 修改的全部 18 个 SPEC。每个源码与二进制 RPM 构建均成功，
+并核对了实际 RPM digest。GCC 为 `16.2.1-3.fc45`，RPM 为 `6.1.0-1.fc45`。
+schemas 的严格 `%check` 执行通过，dde-shell 和 10 个 SeetaFace 包的构建及依赖
+安装也已完成。
+
+从这些构建中选出 22 个运行 RPM，在一个独立的 Fedora DDE KVM 虚拟硬盘上完成
+同一次离线 DNF 事务。逐包核对 SHA-256 及安装后的名称、EVR 和架构。测试系统保留
+SELinux Enforcing，关机后移除 RPM 介质，再从同一硬盘启动。实际通过 DDM 密码
+登录，DDE 桌面和文件管理器正常显示，`org.deepin.ds.desktop` 服务为 `active`。
+本次启动的 `systemd-coredump` 日志无记录。
+
+重启后查询的核心版本包括 `ddm-0.5.0-9.fc45`、`treeland-0.12.0-11.fc45`、
+`dde-shell-6.2.1-5.fc45`、`dde-file-manager-desktop-6.6.7-10.fc45` 以及
+`deepin-desktop-schemas-6.0.13-2.fc45`。本轮的构建及 VM 验证范围为 x86_64，
+依赖取自现有 Fedora 和 COPR 仓库。
