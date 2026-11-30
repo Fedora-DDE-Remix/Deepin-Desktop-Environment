@@ -1,6 +1,6 @@
 Name:           dde-desktop-comps
 Version:        6.2.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Group metadata for the Deepin Desktop Environment
 License:        MIT
 URL:            https://github.com/Fedora-DDE-Remix/Deepin-Desktop-Environment
@@ -33,6 +33,10 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_sysconfdir}/yum.repos.d/dde-desktop-com
 %config(noreplace) %{_sysconfdir}/yum.repos.d/dde-desktop-comps.repo
 
 %changelog
+* Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-6
+- Add plasma-discover with the PackageKit and Flatpak backends so the
+  dde-desktop group provides graphical RPM and Flatpak management.
+
 * Tue Nov 24 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-5
 - Add cryfs and fuse for the dde-file-manager vault plugin.
 

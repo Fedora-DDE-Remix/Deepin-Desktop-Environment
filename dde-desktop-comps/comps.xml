@@ -62,6 +62,9 @@
       <packagereq type="mandatory">mediawriter</packagereq>
       <packagereq type="mandatory">pipewire</packagereq>
       <packagereq type="mandatory">pipewire-pulseaudio</packagereq>
+      <packagereq type="mandatory">plasma-discover</packagereq>
+      <packagereq type="mandatory">plasma-discover-flatpak</packagereq>
+      <packagereq type="mandatory">plasma-discover-packagekit</packagereq>
       <packagereq type="mandatory">polkit</packagereq>
       <packagereq type="mandatory">treeland</packagereq>
       <packagereq type="mandatory">treeland-protocols</packagereq>
