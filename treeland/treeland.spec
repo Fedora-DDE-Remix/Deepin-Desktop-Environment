@@ -1,22 +1,23 @@
 %global debug_package %{nil}
 
+%global commit 29a8353ff15600b515bbb962ba848121cbb11698
+%global shortcommit 29a8353
+
 Name:           treeland
-Version:        0.12.0
-Release:        11%{?dist}
+Version:        0.12.1
+Release:        1.20261130git%{shortcommit}%{?dist}
 Summary:        Wayland compositor for the Deepin desktop environment
 License:        (Apache-2.0 OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND MIT AND CC0-1.0
 URL:            https://github.com/linuxdeepin/treeland
-Source0:        %{url}/archive/%{version}/treeland-%{version}.tar.gz
-Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/treeland/01-relax-pixman.patch
-Patch1:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/treeland/02-pnpids-no-heredoc.patch
-Patch2:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/02e1bdb0b632479ff9d20479982c5abbba7abf84/treeland/03-fix-logo-resource-url.patch
+Source0:        %{url}/archive/%{commit}/treeland-%{commit}.tar.gz
+Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/treeland/03-fix-logo-resource-url.patch
 
-Provides:       bundled(waylib) = 0.20.2
-Provides:       bundled(wlroots) = 0.20.2
+Provides:       bundled(waylib) = 0.6.13
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  ninja-build
+BuildRequires:  dbus-daemon
 BuildRequires:  extra-cmake-modules
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
@@ -28,8 +29,13 @@ BuildRequires:  cmake(Qt6ShaderTools)
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6RemoteObjects)
 BuildRequires:  cmake(Qt6HttpServer)
+BuildRequires:  cmake(Qt6WebSockets)
 BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6Test)
+BuildRequires:  cmake(Qt6QuickTest)
 BuildRequires:  cmake(Qt6LinguistTools)
+BuildRequires:  cmake(Qt6WaylandClient)
+BuildRequires:  cmake(Qt6WaylandClientPrivate)
 BuildRequires:  cmake(Qt6QuickPrivate)
 BuildRequires:  cmake(Qt6GuiPrivate)
 BuildRequires:  cmake(Qt6CorePrivate)
@@ -37,7 +43,8 @@ BuildRequires:  cmake(Qt6QuickTemplates2Private)
 BuildRequires:  cmake(Dtk6Core)
 BuildRequires:  cmake(Dtk6Declarative)
 BuildRequires:  cmake(Dtk6SystemSettings)
-BuildRequires:  cmake(DDM) >= 0.2.0
+BuildRequires:  cmake(DDM) >= 0.5.0
+BuildRequires:  pkgconfig(dde-wlroots) >= 0.20.2
 BuildRequires:  cmake(TreelandProtocols) >= 0.9.0
 BuildRequires:  pkgconfig(libseat) >= 0.2.0
 BuildRequires:  pkgconfig(libudev)
@@ -106,13 +113,14 @@ Treeland is the Wayland compositor and window manager of the Deepin desktop
 environment.  It integrates with DDM for the greeter and lock screen.
 
 %prep
-%autosetup -n treeland-%{version} -p1
+%autosetup -n treeland-%{commit} -p1
 
 %build
 %cmake -GNinja \
   -DWITH_SUBMODULE_WAYLIB=ON \
   -DDISABLE_DDM=OFF \
   -DDISABLE_XWAYLAND=OFF \
+  -DTREELAND_FETCH_DDE_WLROOTS=OFF \
   -DEXT_SESSION_LOCK_V1=ON \
   -DBUILD_TREELAND_PROTOCOL_TESTS=OFF \
   -DBUILD_TREELAND_EXAMPLES=OFF
@@ -135,7 +143,6 @@ environment.  It integrates with DDM for the greeter and lock screen.
 %{_libexecdir}/treeland-xwayland
 %{_libdir}/libtreeland.so.0*
 %{_libdir}/libtreeland-protocol-capture-v1.so.0*
-%{_libdir}/libwaylib-wlroots.so.0*
 %{_libdir}/libwaylibserver.so.0*
 %{_libdir}/treeland/plugins/liblockscreen.so
 %{_libdir}/treeland/plugins/libmultitaskview.so
@@ -163,6 +170,9 @@ environment.  It integrates with DDM for the greeter and lock screen.
 %{_userunitdir}/dde-session-pre.target.wants/treeland.service
 %{_userunitdir}/dde-session-shutdown.target.wants/treeland-session-shutdown.service
 %{_userunitdir}/treeland.service.wants/
+%{_datadir}/bash-completion/completions/treeland-debug
+%{_datadir}/zsh/site-functions/_treeland-debug
+%{_datadir}/fish/vendor_completions.d/treeland-debug.fish
 
 %post
 %systemd_post treeland.service
@@ -177,6 +187,13 @@ environment.  It integrates with DDM for the greeter and lock screen.
 %systemd_user_postun_with_restart treeland.service
 
 %changelog
+* Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 0.12.1-1.20261130git29a8353
+- Update to Treeland 0.12.1 mainline and consume the split-out
+  dde-wlroots static build through pkg-config.
+- Build the bundled Waylib 0.6.13 without a second vendored wlroots.
+- Add Qt6 Wayland client and WebSockets dependencies for the wallpaper
+  factory and treeland-debug, and install the debug shell completions.
+
 * Fri Nov 27 2026 Fedora DDE Remix contributors - 0.12.0-11
 - Require the seat daemon used by the system compositor service.
 - Require Xwayland, executed by the enabled treeland-xwayland helper.

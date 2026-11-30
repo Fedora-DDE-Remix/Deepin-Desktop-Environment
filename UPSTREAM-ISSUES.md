@@ -63,12 +63,19 @@ sent as patches upstream.  None of them is a behavioural DDE change.
   `EVP_get_digestbyname("SM3")`; `openssl-compat` provides the runtime symbol
   for the proprietary binaries.
 
-## treeland / vendored wlroots
+## dde-wlroots / wlroots
 
-- The vendored wlroots checks `pixman-1 >= 0.46.4`; Fedora 45 ships 0.46.2.
+- Upstream split wlroots out of Treeland into `dde-wlroots`, which is now a
+  build-only static archive; Treeland 0.12.1 consumes it through
+  `pkgconfig(dde-wlroots)`.
+- dde-wlroots checks `pixman-1 >= 0.46.4`; Fedora 45 ships 0.46.2.
 - Suggested upstream fix: relax the check or make the pixman feature
   conditional; the DRM backend only needs the older API.
-- Local workaround: `01-relax-pixman.patch`.
+- Local workarounds: `dde-wlroots/01-relax-pixman.patch` and
+  `dde-wlroots/02-pnpids-no-heredoc.patch` (the build shell consumes the
+  here-document around the generated PNP ID cases).
+- Treeland no longer vendors wlroots; the old Treeland pixman/PNP-ID patch
+  files are no longer used.
 
 ## dde-file-manager
 

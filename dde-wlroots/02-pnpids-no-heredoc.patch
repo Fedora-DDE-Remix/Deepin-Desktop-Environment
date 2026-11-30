@@ -1,6 +1,17 @@
---- a/3rdparty/wlroots/backend/drm/gen_pnpids.sh
-+++ b/3rdparty/wlroots/backend/drm/gen_pnpids.sh
-@@ -12,15 +12,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mozixun <mozixun@fedoraproject.org>
+Date: Mon, 30 Nov 2026 00:00:00 +0800
+Subject: [PATCH] Avoid a here-document around the generated PNP ID cases
+
+The command substitution inside the here-document shares stdin with the
+here-document in the RPM build shell, so gen_pnps consumes the here-doc
+text and cat fails with "No such file or directory".  Emit the same C
+source with printf so the script works under the build shell.
+
+diff --git a/backend/drm/gen_pnpids.sh b/backend/drm/gen_pnpids.sh
+--- a/backend/drm/gen_pnpids.sh
++++ b/backend/drm/gen_pnpids.sh
+@@ -12,15 +12,12 @@ gen_pnps()
  	done
  }
  
