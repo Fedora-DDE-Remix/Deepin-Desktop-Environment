@@ -3,7 +3,7 @@
 
 Name:           dde-services
 Version:        6.2.2
-Release:        0.1.20261120git%{shortcommit}%{?dist}
+Release:        0.3.20261120git%{shortcommit}%{?dist}
 Summary:        DDE system and session service plugins
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT
 URL:            https://github.com/linuxdeepin/dde-services
@@ -19,6 +19,8 @@ BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6WaylandClient)
+BuildRequires:  cmake(Qt6GuiPrivate)
+BuildRequires:  cmake(Qt6WaylandClientPrivate)
 BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  cmake(Dtk6Core)
 BuildRequires:  cmake(Dtk6Gui)
@@ -31,6 +33,7 @@ BuildRequires:  pkgconfig(libpcap)
 BuildRequires:  pkgconfig(polkit-qt6-1)
 BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(libudev)
+BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-server)
 BuildRequires:  pkgconfig(wayland-protocols)
@@ -79,7 +82,9 @@ This package contains the DdeShortcutI18n CMake module.
 %{_bindir}/extract_shortcuts_i18n
 %{_libdir}/deepin-service-manager/libplugin-*.so
 %{_libexecdir}/dde-services/
+%{_libexecdir}/dde-global-shortcuts-provider
 %{_datadir}/deepin-service-manager/
+%{_datadir}/dde-global-shortcuts-provider/
 %{_datadir}/deepin/org.deepin.dde.keybinding/
 %{_datadir}/dbus-1/services/
 %{_datadir}/dbus-1/system-services/
@@ -89,12 +94,21 @@ This package contains the DdeShortcutI18n CMake module.
 %{_datadir}/polkit-1/actions/
 %{_unitdir}/deepin-service-plugin@org.deepin.dde.WallpaperCache.service.d/override.conf
 %{_userunitdir}/org.deepin.dde.XSettings1.service
+%{_userunitdir}/dde-global-shortcuts-provider.service
 %{_userunitdir}/dde-session-pre.target.wants/org.deepin.dde.XSettings1.service
 
 %files devel
 %{_prefix}/lib/cmake/DdeShortcutI18n/
 
 %changelog
+* Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-0.3.20261120gitf22b96b
+- Package the new dde-global-shortcuts-provider binary, user service and
+  translation directory installed by the f22b96b snapshot.
+
+* Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-0.2.20261120gitf22b96b
+- Add the Qt6GuiPrivate, Qt6WaylandClientPrivate and xkbcommon build
+  requirements introduced by the f22b96b shortcut code on Qt 6.11.
+
 * Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-0.1.20261120gitf22b96b
 - Temporarily package the post-6.2.1 master snapshot f22b96b so the
   shortcut tool uses treeland_compositor_action_v1 and the GlobalShortcuts
