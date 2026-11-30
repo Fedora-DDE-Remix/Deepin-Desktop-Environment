@@ -1,14 +1,14 @@
-%global commit b750eff835f8c32a69814290e5eec4750e762eac
-%global shortcommit b750eff
+%global commit 554d1a852b9844999a9138400e7e94f01087f58b
+%global shortcommit 554d1a8
 %global debug_package %{nil}
 
 Name:           dde-wlroots
 Version:        0.20.2
-Release:        1.20261126git%{shortcommit}%{?dist}
+Release:        2.20261126git%{shortcommit}%{?dist}
 Summary:        Static wlroots build for Treeland and Waylib
 License:        MIT AND (Apache-2.0 OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only)
-URL:            https://github.com/linuxdeepin/dde-wlroots
-Source0:        %{url}/archive/%{commit}/dde-wlroots-%{commit}.tar.gz
+URL:            https://github.com/Fedora-DDE-Remix/dde-wlroots-enhanced
+Source0:        %{url}/archive/%{commit}/dde-wlroots-enhanced-%{commit}.tar.gz
 Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-wlroots/01-relax-pixman.patch
 Patch1:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-wlroots/02-pnpids-no-heredoc.patch
 
@@ -66,7 +66,7 @@ Headers, the static libdde-wlroots.a archive and pkg-config metadata used to
 build Treeland and Waylib.  There is no dde-wlroots shared library.
 
 %prep
-%autosetup -n dde-wlroots-%{commit} -p1
+%autosetup -n dde-wlroots-enhanced-%{commit} -p1
 
 %build
 %cmake -GNinja
@@ -87,6 +87,9 @@ build Treeland and Waylib.  There is no dde-wlroots shared library.
 %{_libdir}/pkgconfig/dde-wlroots.pc
 
 %changelog
+* Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 0.20.2-2.20261126git554d1a8
+- Track the Fedora-DDE-Remix dde-wlroots-enhanced master branch.
+
 * Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 0.20.2-1.20261126gitb750eff
 - Package the dde-wlroots static wlroots build split out of Treeland.
 - Relax the pixman version check for Fedora 45's pixman 0.46.2.

@@ -78,6 +78,7 @@
       <packagereq type="mandatory">vlc</packagereq>
       <packagereq type="mandatory">wireplumber</packagereq>
       <packagereq type="mandatory">xdg-desktop-portal</packagereq>
+      <packagereq type="mandatory">xdg-desktop-portal-dde</packagereq>
       <packagereq type="mandatory">xdg-desktop-portal-gtk</packagereq>
       <packagereq type="mandatory">xdg-user-dirs</packagereq>
       <packagereq type="default">deepin-icon-theme</packagereq>

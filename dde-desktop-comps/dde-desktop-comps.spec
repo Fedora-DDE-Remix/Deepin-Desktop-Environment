@@ -1,6 +1,6 @@
 Name:           dde-desktop-comps
 Version:        6.2.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Group metadata for the Deepin Desktop Environment
 License:        MIT
 URL:            https://github.com/Fedora-DDE-Remix/Deepin-Desktop-Environment
@@ -33,6 +33,10 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_sysconfdir}/yum.repos.d/dde-desktop-com
 %config(noreplace) %{_sysconfdir}/yum.repos.d/dde-desktop-comps.repo
 
 %changelog
+* Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-7
+- Add xdg-desktop-portal-dde as the native DDE portal backend alongside
+  the Fedora xdg-desktop-portal and GTK fallback packages.
+
 * Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-6
 - Add plasma-discover with the PackageKit and Flatpak backends so the
   dde-desktop group provides graphical RPM and Flatpak management.

@@ -4,6 +4,20 @@ These are build- or distro-portability issues in upstream DDE projects.  They
 are worked around in the specs in this directory and should be reported or
 sent as patches upstream.  None of them is a behavioural DDE change.
 
+## Source fork tracking (2026-11-30)
+
+The packaging now follows these maintained forks:
+
+- `dde-wlroots`: `https://github.com/Fedora-DDE-Remix/dde-wlroots-enhanced.git`,
+  branch `master`.
+- `treeland`: `https://github.com/LFRon/treeland-fix.git`, branch
+  `fedora-mainline`.
+- `xdg-desktop-portal-dde`: `https://github.com/LFRon/xdg-desktop-portal-dde.git`,
+  branch `master`.
+
+`xdg-desktop-portal-dde` is the DDE backend for the distro-provided
+`xdg-desktop-portal` and is a mandatory package in the `dde-desktop` group.
+
 ## deepin-fcitx5configtool-plugin
 
 - `src/CMakeLists.txt` and its subdirectories hard-code
