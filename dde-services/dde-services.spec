@@ -1,10 +1,13 @@
+%global commit f22b96b7d4b26c09aaa8dff373d3a65fcbd927a9
+%global shortcommit f22b96b
+
 Name:           dde-services
-Version:        6.2.1
-Release:        2%{?dist}
+Version:        6.2.2
+Release:        0.1.20261120git%{shortcommit}%{?dist}
 Summary:        DDE system and session service plugins
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT
 URL:            https://github.com/linuxdeepin/dde-services
-Source0:        %{url}/archive/%{version}/dde-services-%{version}.tar.gz
+Source0:        %{url}/archive/%{commit}/dde-services-%{commit}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -21,7 +24,7 @@ BuildRequires:  cmake(Dtk6Core)
 BuildRequires:  cmake(Dtk6Gui)
 BuildRequires:  cmake(Dtk6Widget)
 BuildRequires:  cmake(Dtk6DConfig)
-BuildRequires:  cmake(TreelandProtocols) >= 0.6.0
+BuildRequires:  cmake(TreelandProtocols) >= 0.7.0
 BuildRequires:  cmake(deepin-qdbus-service)
 BuildRequires:  dbus-daemon
 BuildRequires:  pkgconfig(libpcap)
@@ -60,7 +63,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 This package contains the DdeShortcutI18n CMake module.
 
 %prep
-%autosetup -n dde-services-%{version} -p1
+%autosetup -n dde-services-%{commit} -p1
 
 %build
 %cmake -GNinja -DENABLE_COVERAGE=OFF
@@ -92,6 +95,13 @@ This package contains the DdeShortcutI18n CMake module.
 %{_prefix}/lib/cmake/DdeShortcutI18n/
 
 %changelog
+* Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-0.1.20261120gitf22b96b
+- Temporarily package the post-6.2.1 master snapshot f22b96b so the
+  shortcut tool uses treeland_compositor_action_v1 and the GlobalShortcuts
+  portal provider chain is available to xdg-desktop-portal-dde.
+- This is a temporary source pin; revert to the next released 6.2.2
+  tarball when it is available.
+
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-2
 - Require dbus-daemon for the unit tests.
 

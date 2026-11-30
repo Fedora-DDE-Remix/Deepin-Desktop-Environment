@@ -18,6 +18,16 @@ The packaging now follows these maintained forks:
 `xdg-desktop-portal-dde` is the DDE backend for the distro-provided
 `xdg-desktop-portal` and is a mandatory package in the `dde-desktop` group.
 
+### Temporary dde-services source pin
+
+`dde-services` is temporarily pinned to the post-6.2.1 master commit
+`f22b96b7d4b26c09aaa8dff373d3a65fcbd927a9`.  This brings in the
+`treeland_compositor_action_v1` shortcut migration and the GlobalShortcuts
+portal provider chain required by `xdg-desktop-portal-dde`.  The package uses
+the pre-release version `6.2.2-0.1.20261120gitf22b96b`, so the next released
+`6.2.2` tarball naturally supersedes it.  At that release, restore the normal
+release tarball URL and drop the snapshot release.
+
 ## deepin-fcitx5configtool-plugin
 
 - `src/CMakeLists.txt` and its subdirectories hard-code
