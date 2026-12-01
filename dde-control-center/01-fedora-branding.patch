@@ -1,5 +1,5 @@
 diff --git a/src/plugin-systeminfo/operation/systeminfowork.cpp b/src/plugin-systeminfo/operation/systeminfowork.cpp
-index 8a1a87a..c868c2e 100644
+index 8a1a87a..8ddc853 100644
 --- a/src/plugin-systeminfo/operation/systeminfowork.cpp
 +++ b/src/plugin-systeminfo/operation/systeminfowork.cpp
 @@ -99,12 +99,22 @@ void SystemInfoWork::activate()
@@ -14,11 +14,11 @@ index 8a1a87a..c868c2e 100644
          QString versionNumber = QString("%1").arg(DSysInfo::majorVersion());
          m_model->setVersionNumber(versionNumber);
 +    } else if (isFedora) {
-+        // Fedora DDE Remix branding.  DTK cannot describe this spin, so use
++        // Fedora Remix DDE branding.  DTK cannot describe this spin, so use
 +        // the distribution name and version reported by /etc/os-release.
 +        m_model->setProductName(QStringLiteral("Fedora"));
 +        m_model->setVersionNumber(DSysInfo::productVersion());
-+        m_model->setVersion(QStringLiteral("Fedora DDE Remix"));
++        m_model->setVersion(QStringLiteral("Fedora Remix DDE"));
 +        const QString logoPath = QStringLiteral("/usr/share/dde-control-center/logo/fedora-dde-remix-logo.svg");
 +        if (QFileInfo::exists(logoPath))
 +            m_model->setLogoPath(logoPath);

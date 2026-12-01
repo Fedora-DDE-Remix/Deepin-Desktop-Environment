@@ -1,6 +1,6 @@
 Name:           dde-control-center
 Version:        6.2.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Control center for the Deepin desktop environment
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-control-center
@@ -125,8 +125,12 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/dde-control-center/logo/fedora
 %{_libdir}/cmake/DdeControlCenter/
 
 %changelog
+* Tue Dec 01 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-4
+- Rename the edition string to "Fedora Remix DDE" on the system
+  information page.
+
 * Tue Dec 01 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-3
-- Use the Fedora DDE Remix logo instead of the Fedora logo on the system
+- Use the Fedora Remix DDE logo instead of the Fedora logo on the system
   information page.
 - Keep the logo at the previous 86 px height when scaling the SVG.
 
@@ -136,8 +140,8 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/dde-control-center/logo/fedora
 
 * Mon Nov 23 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-1
 - Update to 6.2.1.
-- Add Fedora DDE Remix branding: report Fedora, the Fedora release number
-  and the Fedora DDE Remix edition on the system information page, and show
+- Add Fedora Remix DDE branding: report Fedora, the Fedora release number
+  and the Fedora Remix DDE edition on the system information page, and show
   the Fedora logo instead of the Deepin one.
 - Do not require deepin-desktop-ts-convert; install the shipped desktop file.
 - Package the dock plugins added in 6.2.1 (sound, Bluetooth, brightness,
