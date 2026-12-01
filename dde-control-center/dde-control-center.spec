@@ -1,11 +1,11 @@
 Name:           dde-control-center
 Version:        6.2.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Control center for the Deepin desktop environment
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-control-center
 Source0:        %{url}/archive/%{version}/dde-control-center-%{version}.tar.gz
-Source1:        https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-control-center/fedora-logo.png
+Source1:        https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-control-center/fedora-dde-remix-logo.svg
 Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-control-center/01-fedora-branding.patch
 Patch1:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-control-center/02-skip-ts-convert.patch
 
@@ -87,7 +87,7 @@ export PATH=%{_qt6_bindir}:$PATH
 
 %install
 %cmake_install
-install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/dde-control-center/logo/fedora-logo.png
+install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/dde-control-center/logo/fedora-dde-remix-logo.svg
 
 %files
 %license LICENSE
@@ -125,6 +125,11 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/dde-control-center/logo/fedora
 %{_libdir}/cmake/DdeControlCenter/
 
 %changelog
+* Tue Dec 01 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-3
+- Use the Fedora DDE Remix logo instead of the Fedora logo on the system
+  information page.
+- Keep the logo at the previous 86 px height when scaling the SVG.
+
 * Mon Nov 23 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-2
 - Build with DVERSION=6.2.1 so the application reports the RPM version.
 - Add 5px more space between the Fedora logo and the copyright text.
