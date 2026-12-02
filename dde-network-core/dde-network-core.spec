@@ -1,11 +1,12 @@
 Name:           dde-network-core
 Version:        6.2.1
-Release:        2%{?dist}
+Release:        6%{?dist}
 Summary:        DDE network library, service and desktop plugins
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-network-core
 Source0:        %{url}/archive/%{version}/dde-network-core-%{version}.tar.gz
 Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-network-core/01-skip-dss-plugin.patch
+Patch1:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-network-core/02-nm-api-compat.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -94,6 +95,7 @@ The network tray plugin for the DDE dock.
   -DBUILD_TESTS=OFF \
   -DBUILD_EXAMPLE=OFF \
   -DBUILD_DSS_PLUGIN=OFF \
+  -DUSE_DEEPIN_NM=OFF \
   -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
   -DCMAKE_INSTALL_LOCALSTATEDIR=%{_localstatedir}
 %cmake_build
@@ -133,6 +135,29 @@ The network tray plugin for the DDE dock.
 %{_datadir}/dde-dock/icons/dcc-setting/dcc-network.dci
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-6
+- Select the NetworkManager ABI at build time with USE_DEEPIN_NM instead
+  of probing it at runtime.  Fedora builds use the stock API; Deepin builds
+  keep the private ActivateConnection2 path.
+
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-5
+- Consolidate all DDE-side NetworkManager compatibility changes into
+  02-nm-api-compat.patch.  Fedora's NetworkManager is not patched.
+
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-4
+- Mask the Deepin-only Reapply PRESERVE_DHCP flag on stock NetworkManager
+  and log Reapply failures.
+- Fix the session/system network D-Bus service name and the session hook
+  object path.
+- Do not pre-fill the previous secret when NM requests a new password, and
+  make the Wayland password dialog a regular toplevel window.
+
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-3
+- Detect the Deepin NetworkManager extensions at runtime and fall back to
+  the standard ActivateConnection API on stock NetworkManager, so WiFi
+  activation works on Fedora without a patched NetworkManager.
+- Report activation failures instead of silently ignoring the D-Bus error.
+
 * Tue Nov 24 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-2
 - Add qt6-qtbase-private-devel; Qt6WaylandClientPrivate needs
   Qt6CorePrivate, which the previous local buildroot provided implicitly.

@@ -170,6 +170,15 @@ Apply it from the ISO kickstart or as a local integration step.
 
 ## Known Fedora-specific build workarounds
 
+- `dde-network-core` selects the NetworkManager ABI at build time with
+  `-DUSE_DEEPIN_NM=ON/OFF`.  Fedora builds pass `OFF`: stock NetworkManager
+  uses the standard `ActivateConnection` API, omits the unsupported `flags`
+  option, and masks the Deepin-only Reapply `PRESERVE_DHCP` flag.  Deepin
+  builds pass `ON` and keep the private `ActivateConnection2` path.  There is
+  no runtime probe, so a fork with the same method name but a different
+  signature cannot be misdetected.  The session
+  `org.deepin.service.SystemNetwork` service-name mismatch and hook path are
+  also corrected.
 - `dde-api` rewrites its installed `DDEAPIConfig.cmake` so it does not add
   `/usr/include` as an explicit `-isystem` path.
 - `dde-shell` carries two small CMake build patches: optional example plugins

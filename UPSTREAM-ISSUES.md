@@ -55,6 +55,45 @@ release tarball URL and drop the snapshot release.
 - Local fix: the `dde-api` spec rewrites the installed
   `DDEAPIConfig.cmake` to use an empty include list.
 
+## dde-network-core / NetworkManager D-Bus extensions
+
+- `net-view/operation/private/netwirelessconnect.cpp` and
+  `netmanagerthreadprivate.cpp` pass a `flags` option to
+  `AddAndActivateConnection2` and use the `ActivateConnection2` method.
+  Both are extensions from Deepin's NetworkManager fork
+  (`uniontech002_add_activeconnection_flags.patch`); stock NetworkManager
+  rejects the unknown `flags` option with `Unknown extra option passed` and
+  has no `ActivateConnection2` method.
+- The frontend ignored the D-Bus reply error in the new-connection path, so
+  clicking a Wi-Fi network silently did nothing on Fedora.
+- Suggested upstream fix: make the NetworkManager ABI a build-time choice
+  (`USE_DEEPIN_NM=ON/OFF`) instead of assuming Deepin's private extensions
+  are always present.  A runtime introspection check still cannot detect a
+  fork that keeps the same method name but changes the argument signature,
+  so it is not a complete ABI guarantee.
+- Local workaround: `02-nm-api-compat.patch` adds the `USE_DEEPIN_NM`
+  CMake option.  Fedora builds pass `OFF`, which filters unsupported
+  options, uses the standard activation methods, masks the private Reapply
+  flag, and logs activation errors instead of dropping them.  Deepin builds
+  pass `ON` and keep the private `ActivateConnection2` path unchanged.
+- `network-service-plugin/src/system/nmaccess.cpp` passes
+  `reapplyFlags` (DConfig default 2) to `Device.Reapply`.  Value 2 is the
+  Deepin-only `PRESERVE_DHCP` extension; stock NetworkManager only accepts
+  `NONE` (0) and `PRESERVE_EXTERNAL_IP` (1) and rejects the whole request
+  with `Invalid flags specified`.
+- The session code also used `org.deepin.service.SystemNetwork` as a D-Bus
+  service name (it is only the interface name) and stored the session hook
+  object without a leading slash.  On Fedora both make the portal/proxy
+  checks and the session hook lookup fail.
+- When NM asks for a new secret after an authentication failure, the
+  password dialog was pre-filled with the old value; that encourages
+  resending the same wrong password.  The Wayland dialog also used a
+  `Qt::Tool`/frameless window, which Treeland cannot map as a popup.
+- Local workaround: the single `02-nm-api-compat.patch` masks unsupported
+  Reapply flags, logs Reapply errors, uses the correct D-Bus service name
+  and hook path, avoids pre-filling `RequestNew` secrets, and uses a regular
+  Wayland dialog window.
+
 ## dde-shell
 
 - `CMakeLists.txt` unconditionally adds `-Werror`.  Qt 6.11 deprecates
