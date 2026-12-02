@@ -10,8 +10,8 @@ The packaging now follows these maintained forks:
 
 - `dde-wlroots`: `https://github.com/Fedora-DDE-Remix/dde-wlroots-enhanced.git`,
   branch `master`.
-- `treeland`: `https://github.com/LFRon/treeland-fix.git`, branch
-  `fedora-mainline`.
+- `treeland`: `https://github.com/Fedora-Remix-DDE/treeland-enhanced.git`,
+  branch `master`.
 - `xdg-desktop-portal-dde`: `https://github.com/LFRon/xdg-desktop-portal-dde.git`,
   branch `master`.
 

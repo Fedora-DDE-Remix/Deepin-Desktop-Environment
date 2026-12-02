@@ -1,15 +1,15 @@
 %global debug_package %{nil}
 
-%global commit 5486f6b12f9c01039c1149df8929049cc7abdb93
-%global shortcommit 5486f6b
+%global commit 49aaf0daf393161061a477177ed5807103f3fa19
+%global shortcommit 49aaf0d
 
 Name:           treeland
-Version:        0.12.1
-Release:        2.20261130git%{shortcommit}%{?dist}
+Version:        0.12.2
+Release:        1.20261202git%{shortcommit}%{?dist}
 Summary:        Wayland compositor for the Deepin desktop environment
 License:        (Apache-2.0 OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND MIT AND CC0-1.0
-URL:            https://github.com/LFRon/treeland-fix
-Source0:        %{url}/archive/%{commit}/treeland-fix-%{commit}.tar.gz
+URL:            https://github.com/Fedora-Remix-DDE/treeland-enhanced
+Source0:        %{url}/archive/%{commit}/treeland-enhanced-%{commit}.tar.gz
 Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/treeland/03-fix-logo-resource-url.patch
 
 Provides:       bundled(waylib) = 0.6.13
@@ -113,7 +113,7 @@ Treeland is the Wayland compositor and window manager of the Deepin desktop
 environment.  It integrates with DDM for the greeter and lock screen.
 
 %prep
-%autosetup -n treeland-fix-%{commit} -p1
+%autosetup -n treeland-enhanced-%{commit} -p1
 
 %build
 %cmake -GNinja \
@@ -187,6 +187,10 @@ environment.  It integrates with DDM for the greeter and lock screen.
 %systemd_user_postun_with_restart treeland.service
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 0.12.2-1.20261202git49aaf0d
+- Track the Fedora-Remix-DDE treeland-enhanced master branch and update
+  to Treeland 0.12.2.
+
 * Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 0.12.1-2.20261130git5486f6b
 - Track the LFRon treeland-fix fedora-mainline branch.
 
