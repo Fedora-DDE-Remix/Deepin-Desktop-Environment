@@ -179,6 +179,8 @@ Apply it from the ISO kickstart or as a local integration step.
   signature cannot be misdetected.  The session
   `org.deepin.service.SystemNetwork` service-name mismatch and hook path are
   also corrected.
+- The `dde-desktop` group requires `gnome-keyring`, so DDE can reach
+  `org.freedesktop.secrets` for agent-owned WiFi/VPN credentials.
 - `dde-api` rewrites its installed `DDEAPIConfig.cmake` so it does not add
   `/usr/include` as an explicit `-isystem` path.
 - `dde-shell` carries two small CMake build patches: optional example plugins

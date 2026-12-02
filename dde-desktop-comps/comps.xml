@@ -58,6 +58,7 @@
       <packagereq type="mandatory">fcitx5</packagereq>
       <packagereq type="mandatory">fedora-remix-logos</packagereq>
       <packagereq type="mandatory">gio-qt</packagereq>
+      <packagereq type="mandatory">gnome-keyring</packagereq>
       <packagereq type="mandatory">gnome-logs</packagereq>
       <packagereq type="mandatory">gsettings-qt6</packagereq>
       <packagereq type="mandatory">mediawriter</packagereq>

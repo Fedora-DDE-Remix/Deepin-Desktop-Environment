@@ -15,7 +15,7 @@ The group includes:
   document viewer, scanner, calendar, system monitor, voice notes and font
   manager;
 - Fedora desktop base services (NetworkManager, PipeWire, WirePlumber,
-  udisks2, UPower, AccountsService and XDG portals).
+  udisks2, UPower, AccountsService, gnome-keyring and XDG portals).
 
 The following Deepin applications are intentionally replaced by Fedora
 components:
