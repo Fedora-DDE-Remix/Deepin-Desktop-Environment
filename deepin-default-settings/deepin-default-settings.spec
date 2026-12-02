@@ -1,6 +1,6 @@
 Name:           deepin-default-settings
 Version:        1.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Fedora-safe Deepin skel and XDG defaults
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/deepin-default-settings
@@ -34,6 +34,16 @@ LightDM) are intentionally not installed by this package.
 %install
 install -d %{buildroot}%{_sysconfdir}/skel/Desktop
 cp -a skel/Desktop/. %{buildroot}%{_sysconfdir}/skel/Desktop/
+# user-dirs.dirs points at these paths.  They must exist in the skel tree,
+# otherwise xdg-user-dirs-update on first login sees them as removed and
+# collapses every entry to $HOME (which makes Downloads open the home dir).
+install -d %{buildroot}%{_sysconfdir}/skel/Downloads \
+           %{buildroot}%{_sysconfdir}/skel/Documents \
+           %{buildroot}%{_sysconfdir}/skel/Music \
+           %{buildroot}%{_sysconfdir}/skel/Pictures \
+           %{buildroot}%{_sysconfdir}/skel/Videos \
+           %{buildroot}%{_sysconfdir}/skel/.Templates \
+           %{buildroot}%{_sysconfdir}/skel/.Public
 install -Dm644 skel/.config/user-dirs.dirs %{buildroot}%{_sysconfdir}/skel/.config/user-dirs.dirs
 install -Dm644 usr.share.d/deepin-default-settings/fontconfig.json \
   %{buildroot}%{_datadir}/deepin-default-settings/fontconfig.json
@@ -45,7 +55,15 @@ install -Dm644 %{SOURCE2} %{buildroot}%{_datadir}/dsg/configs/overrides/org.deep
 %license LICENSE
 %doc README.md
 %config(noreplace) %{_sysconfdir}/skel/Desktop/
+%dir %{_sysconfdir}/skel/.config
 %config(noreplace) %{_sysconfdir}/skel/.config/user-dirs.dirs
+%dir %{_sysconfdir}/skel/Downloads
+%dir %{_sysconfdir}/skel/Documents
+%dir %{_sysconfdir}/skel/Music
+%dir %{_sysconfdir}/skel/Pictures
+%dir %{_sysconfdir}/skel/Videos
+%dir %{_sysconfdir}/skel/.Templates
+%dir %{_sysconfdir}/skel/.Public
 %{_datadir}/deepin-default-settings/fontconfig.json
 
 %dir %{_datadir}/dsg
@@ -59,6 +77,11 @@ install -Dm644 %{SOURCE2} %{buildroot}%{_datadir}/dsg/configs/overrides/org.deep
 %{_datadir}/dsg/configs/overrides/org.deepin.dde.appearance/org.deepin.dde.appearance/40-fedora-dde-background.json
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 1.0.0-4
+- Ship the standard user directories referenced by skel's
+  user-dirs.dirs, so xdg-user-dirs-update does not collapse them to
+  $HOME on first login.
+
 * Fri Nov 27 2026 Fedora DDE Remix contributors - 1.0.0-3
 - Select a packaged JPEG wallpaper for Treeland and DDE appearance defaults.
 - Preserve existing user choices through distribution DConfig overrides.
