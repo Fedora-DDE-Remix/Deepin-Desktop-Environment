@@ -127,9 +127,9 @@ deepin-face
 ```
 
 The global theme data is split under `deepin-desktop-themes/`: each package
-has its own directory and spec, and `deepin-desktop-theme-flow` is the Deepin
-25 default used by the `dde-desktop` group.  `deepin-wallpapers` provides the
-static wallpapers referenced by the theme `index.theme` files.
+has its own directory and spec, and `deepin-desktop-theme-nirvana` is the
+Deepin 25 default used by the `dde-desktop` group.  `deepin-wallpapers`
+provides the static wallpapers referenced by the theme `index.theme` files.
 
 `dde-control-center` build-depends on `deepin-pw-check-devel` and
 `dareader-devel` for the accounts/authentication plugins, and on

@@ -2,7 +2,7 @@
 
 Name:           deepin-desktop-theme-flow
 Version:        1.1.32
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Flow theme for the Deepin desktop
 License:        CC-BY-4.0 AND CC0-1.0
 URL:            https://github.com/linuxdeepin/deepin-desktop-theme
@@ -14,9 +14,8 @@ Requires:       deepin-icon-theme
 Requires:       deepin-wallpapers
 
 %description
-Flow is the default Deepin 25 global theme.  It provides the Flow icon set,
-DSG symbolic icons and the theme definition used by the DDE personalization
-page.
+The Flow global theme provides the Flow icon set, DSG symbolic icons and the
+theme definition used by the DDE personalization page.
 
 %prep
 %autosetup -n deepin-desktop-theme-%{version}
@@ -40,5 +39,8 @@ cp -a flow/icons/flow %{buildroot}%{_datadir}/icons/
 %{_datadir}/icons/flow/
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 1.1.32-2
+- Describe Flow as an optional theme; Deepin 25 uses Nirvana by default.
+
 * Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 1.1.32-1
 - Initial Fedora package split from deepin-desktop-theme.

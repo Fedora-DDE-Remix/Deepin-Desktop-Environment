@@ -51,7 +51,7 @@
       <packagereq type="mandatory">deepin-voice-note</packagereq>
       <packagereq type="mandatory">deepin-desktop-base</packagereq>
       <packagereq type="mandatory">deepin-desktop-schemas</packagereq>
-      <packagereq type="mandatory">deepin-desktop-theme-flow</packagereq>
+      <packagereq type="mandatory">deepin-desktop-theme-nirvana</packagereq>
       <packagereq type="mandatory">deepin-default-settings</packagereq>
       <packagereq type="mandatory">deepin-service-manager</packagereq>
       <packagereq type="mandatory">deepin-wallpapers</packagereq>
