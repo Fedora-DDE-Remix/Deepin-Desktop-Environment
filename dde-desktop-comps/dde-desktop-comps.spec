@@ -1,6 +1,6 @@
 Name:           dde-desktop-comps
 Version:        6.2.1
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Group metadata for the Deepin Desktop Environment
 License:        MIT
 URL:            https://github.com/Fedora-DDE-Remix/Deepin-Desktop-Environment
@@ -33,6 +33,10 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_sysconfdir}/yum.repos.d/dde-desktop-com
 %config(noreplace) %{_sysconfdir}/yum.repos.d/dde-desktop-comps.repo
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-11
+- Add the Deepin 25 default Flow theme and the static Deepin wallpapers to
+  the dde-desktop group.
+
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-10
 - Add wl-clipboard to the dde-desktop group.
 

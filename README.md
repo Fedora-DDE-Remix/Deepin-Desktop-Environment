@@ -7,7 +7,7 @@ file name follows the Fedora binary/source package name.
 ## Conventions
 
 - Target: Fedora 45, x86_64 and aarch64, COPR (`mozixun/Fedora-DDE-Remix`).
-- 80 source packages in total, plus the dde-desktop comps group, including
+- 92 source packages in total, plus the dde-desktop comps group, including
   the SeetaFace stack used by `deepin-face`, the OCR engine and the Deepin
   applications.  Runtime packages from Fedora (for example `cryfs`, `fuse`
   and `vlc`) are listed in the comps group instead of being rebuilt here.
@@ -96,6 +96,17 @@ deepin-deepinid-client
 deepin-account-faces
 deepin-desktop-schemas
 deepin-icon-theme
+deepin-wallpapers
+deepin-desktop-theme-common
+deepin-desktop-theme-flow
+deepin-desktop-theme-bloom
+deepin-desktop-theme-vintage
+deepin-desktop-theme-hazy-color
+deepin-desktop-theme-organic-glass
+deepin-desktop-theme-macaron
+deepin-desktop-theme-square
+deepin-desktop-theme-nirvana
+deepin-desktop-theme-origin
 deepin-gtk-theme
 deepin-sound-theme
 deepin-desktop-base
@@ -114,6 +125,11 @@ seetaface-quality-assessor
 seetaface-models
 deepin-face
 ```
+
+The global theme data is split under `deepin-desktop-themes/`: each package
+has its own directory and spec, and `deepin-desktop-theme-flow` is the Deepin
+25 default used by the `dde-desktop` group.  `deepin-wallpapers` provides the
+static wallpapers referenced by the theme `index.theme` files.
 
 `dde-control-center` build-depends on `deepin-pw-check-devel` and
 `dareader-devel` for the accounts/authentication plugins, and on
