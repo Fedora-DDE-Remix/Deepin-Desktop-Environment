@@ -2,7 +2,7 @@
 
 Name:           dde-shell
 Version:        6.2.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        DDE shell, dock and desktop plugin framework
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-shell
@@ -114,6 +114,11 @@ This package contains the dde-shell headers and CMake configuration.
 %{_libdir}/cmake/DDEShellDock/
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-4
+- Keep the wake-up strip fix minimal: only set WA_TranslucentBackground
+  before winId().  Qt sets WA_NoSystemBackground implicitly, and
+  autoFillBackground is already false by default.
+
 * Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-3
 - Fix the black strip left after the dock smart-hides: make the 15px
   TreeLandDockWakeUpArea truly translucent by setting
