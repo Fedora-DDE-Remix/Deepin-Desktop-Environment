@@ -1,10 +1,11 @@
 Name:           dde-tray-loader
-Version:        6.2.1
-Release:        3%{?dist}
+Version:        6.2.2
+Release:        1%{?dist}
 Summary:        Tray plugin loader and dock plugins for DDE
 License:        LGPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-tray-loader
 Source0:        %{url}/archive/%{version}/dde-tray-loader-%{version}.tar.gz
+Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-tray-loader/01-applet-window-translucency.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -104,6 +105,13 @@ if [ -d %{buildroot}%{_prefix}/etc/dde-dock ]; then mv %{buildroot}%{_prefix}/et
 %{_libdir}/cmake/DdeDock/
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-1
+- Update to 6.2.2.
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-4
+- Prepare applet popup windows as top-level translucent surfaces before
+  winId(), so network and Bluetooth applets keep their alpha channel on
+  Qt 6.11 instead of rendering an opaque black background.
+
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-3
 - Add wayland-protocols so WAYLAND_PROTOCOLS_DATADIR is set.
 

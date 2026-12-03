@@ -1,6 +1,6 @@
 Name:           dde-calendar
-Version:        6.6.9
-Release:        2%{?dist}
+Version:        6.6.11
+Release:        1%{?dist}
 Summary:        Calendar application for the Deepin desktop environment
 
 License:        LGPL-3.0-or-later AND LGPL-2.0-or-later AND GPL-3.0-or-later
@@ -78,5 +78,7 @@ combines a calendar view with events, reminders and a small calendar service.
 %config(noreplace) %{_sysconfdir}/xdg/autostart/dde-calendar-service.desktop
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.6.11-1
+- Update to 6.6.11.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.6.9-1
 - Initial Fedora package.

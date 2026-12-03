@@ -1,5 +1,5 @@
 Name:           deepin-font-manager
-Version:        6.5.44
+Version:        6.5.45
 Release:        1%{?dist}
 Summary:        Font manager for the Deepin desktop environment
 
@@ -53,10 +53,16 @@ custom text and sizes, and provides a preview plugin for the file manager.
 %{_bindir}/deepin-font-manager
 %{_libdir}/dde-file-manager/plugins/previews/libdeepin-font-preview-plugin.so
 %{_datadir}/applications/deepin-font-manager.desktop
+%{_datadir}/dsg/configs/org.deepin.font-manager/
 %{_datadir}/deepin-font-manager/
 %{_datadir}/deepin-manual/manual-assets/application/deepin-font-manager/
 %{_datadir}/icons/hicolor/scalable/apps/deepin-font-manager.svg
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.5.45-1
+- Update to 6.5.45.
+- Package the new org.deepin.font-manager DConfig file.
+- Keep only the install-path hunk; upstream now defines the Qt 6 moc
+  plugin IIDs in main.cpp itself.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.5.44-1
 - Initial Fedora package.

@@ -1,6 +1,6 @@
 Name:           dde-control-center
-Version:        6.2.1
-Release:        4%{?dist}
+Version:        6.2.2
+Release:        1%{?dist}
 Summary:        Control center for the Deepin desktop environment
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-control-center
@@ -125,6 +125,8 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/dde-control-center/logo/fedora
 %{_libdir}/cmake/DdeControlCenter/
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-1
+- Update to 6.2.2.
 * Tue Dec 01 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-4
 - Rename the edition string to "Fedora Remix DDE" on the system
   information page.

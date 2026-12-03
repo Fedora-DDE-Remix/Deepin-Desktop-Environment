@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mozixun <mozixun@fedoraproject.org>
+Date: Thu, 03 Dec 2026 00:00:00 +0800
+Subject: [PATCH] fix(dock): make the wake-up strip truly translucent
+
+TreeLandDockWakeUpArea is a 15px layer-shell widget used to wake a
+smart-hidden dock.  It called winId() before setting
+WA_TranslucentBackground, so the layer surface got an opaque XRGB buffer
+and painted a black strip along the screen edge.  Set the transparency
+attributes before creating the native window and disable the widget
+background fill.
+
+--- a/panels/dock/waylanddockhelper.cpp
++++ b/panels/dock/waylanddockhelper.cpp
+@@ -529,11 +529,18 @@
+     : QWidget()
+     , DockWakeUpArea(screen, helper)
+ {
++    // WA_TranslucentBackground must be applied before the native window is
++    // created.  Calling winId() first gives the layer surface an opaque
++    // XRGB buffer, which paints the whole 15px wake-up strip black on some
++    // Qt versions (notably Qt 6.11) after the dock smart-hides.
++    setAttribute(Qt::WA_TranslucentBackground, true);
++    setAttribute(Qt::WA_NoSystemBackground, true);
++    setAutoFillBackground(false);
++
+     // force create windowHandle for layershell.
+     winId();
+     window()->setScreen(screen);
+     window()->resize(QSize(15, 15));
+-    setAttribute(Qt::WA_TranslucentBackground, true);
+ 
+     auto window = ds::DLayerShellWindow::get(windowHandle());
+     window->setLayer(ds::DLayerShellWindow::LayerOverlay);

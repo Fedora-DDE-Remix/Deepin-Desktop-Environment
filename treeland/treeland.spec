@@ -5,7 +5,7 @@
 
 Name:           treeland
 Version:        0.12.2
-Release:        1.20261202git%{shortcommit}%{?dist}
+Release:        2.20261202git%{shortcommit}%{?dist}
 Summary:        Wayland compositor for the Deepin desktop environment
 License:        (Apache-2.0 OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND MIT AND CC0-1.0
 URL:            https://github.com/Fedora-Remix-DDE/treeland-enhanced
@@ -182,11 +182,16 @@ environment.  It integrates with DDM for the greeter and lock screen.
 %systemd_preun treeland.service
 %systemd_user_preun treeland.service treeland-sd.socket treeland-xwayland.socket
 
-%postun
-%systemd_postun_with_restart treeland.service
-%systemd_user_postun_with_restart treeland.service
+# No %postun restart: Treeland is the running Wayland compositor.
+# Replacing the binary is sufficient for the next session; restarting it
+# would tear down the user's whole desktop.  This matches debian/rules:
+#   dh_installsystemd --no-start --no-stop-on-upgrade
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 0.12.2-2.20261202git49aaf0d
+- Do not restart the running Treeland compositor on package upgrade.
+  Match Debian's dh_installsystemd --no-start --no-stop-on-upgrade.
+
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 0.12.2-1.20261202git49aaf0d
 - Track the Fedora-Remix-DDE treeland-enhanced master branch and update
   to Treeland 0.12.2.

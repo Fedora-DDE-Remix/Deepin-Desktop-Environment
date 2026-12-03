@@ -1,6 +1,6 @@
 Name:           dde-desktop-comps
 Version:        6.2.1
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Group metadata for the Deepin Desktop Environment
 License:        MIT
 URL:            https://github.com/Fedora-DDE-Remix/Deepin-Desktop-Environment
@@ -33,6 +33,9 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_sysconfdir}/yum.repos.d/dde-desktop-com
 %config(noreplace) %{_sysconfdir}/yum.repos.d/dde-desktop-comps.repo
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-10
+- Add wl-clipboard to the dde-desktop group.
+
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-9
 - Require gnome-keyring in the dde-desktop group so the DDE network service
   can store agent-owned WiFi/VPN credentials through org.freedesktop.secrets.

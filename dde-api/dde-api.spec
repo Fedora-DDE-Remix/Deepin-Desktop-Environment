@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           dde-api
-Version:        6.2.1
-Release:        9%{?dist}
+Version:        6.2.2
+Release:        1%{?dist}
 Summary:        Go language bindings and helper services for dde-daemon
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-api
@@ -104,6 +104,8 @@ rmdir %{buildroot}%{_var}/lib/polkit-1/rules.d \
 %systemd_postun_with_restart deepin-login-sound.service deepin-shutdown-sound.service deepin-api-device.service deepin-sound-theme-player.service deepin-locale-helper.service
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-1
+- Update to 6.2.2.
 * Fri Nov 27 2026 Fedora DDE Remix contributors - 6.2.1-9
 - Omit the unused Debian sudo-group polkit rule and its empty directories.
 - Preserve the packaged action and its administrator authentication policy.

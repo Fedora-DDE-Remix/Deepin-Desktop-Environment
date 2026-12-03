@@ -1,6 +1,6 @@
 Name:           deepin-system-monitor
-Version:        6.5.49
-Release:        3%{?dist}
+Version:        6.5.51
+Release:        1%{?dist}
 Summary:        System monitor for the Deepin desktop environment
 
 License:        GPL-3.0-or-later AND MIT AND LGPL-3.0-or-later
@@ -18,6 +18,9 @@ BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  cmake(Dtk6Core)
 BuildRequires:  cmake(Dtk6Gui)
@@ -74,6 +77,7 @@ system load in the panel.
 %{_bindir}/deepin-system-monitor-plugin-popup
 %{_bindir}/deepin-system-monitor-server
 %{_prefix}/lib/dde-dock/plugins/libdeepin-system-monitor-plugin.so
+%{_prefix}/lib/dde-dock/plugins/libsystem-monitor.so
 %{_prefix}/lib/deepin-daemon/deepin-system-monitor-system-server
 %{_unitdir}/deepin-system-monitor-system-server.service
 %{_libdir}/deepin-service-manager/libdeepin-system-monitor-daemon.so
@@ -88,6 +92,7 @@ system load in the panel.
 %{_datadir}/deepin-service-manager/user/deepin-system-monitor-daemon.json
 %{_datadir}/deepin-system-monitor/
 %{_datadir}/deepin-system-monitor-plugin/
+%{_datadir}/deepin-system-monitor-dde-shell-plugin/
 %{_datadir}/deepin-system-monitor-plugin-popup/
 %{_datadir}/deepin-manual/manual-assets/application/deepin-system-monitor/
 %{_datadir}/dsg/configs/org.deepin.system-monitor/
@@ -96,6 +101,10 @@ system load in the panel.
 %{_datadir}/polkit-1/actions/org.deepin.deepin-system-monitor-system-server.policy
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.5.51-1
+- Update to 6.5.51.
+- Build the new dde-shell monitor plugin and add its Qt Qml/Quick/Network
+  build dependencies.
 * Mon Nov 23 2026 mozixun <mozixun@fedoraproject.org> - 6.5.49-3
 - Move the SELinux policy into the independent deepin-system-monitor-selinux
   package and use unversioned dependencies in both directions.

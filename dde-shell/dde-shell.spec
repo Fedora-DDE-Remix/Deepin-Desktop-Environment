@@ -1,14 +1,16 @@
 %global debug_package %{nil}
 
 Name:           dde-shell
-Version:        6.2.1
-Release:        5%{?dist}
+Version:        6.2.2
+Release:        3%{?dist}
 Summary:        DDE shell, dock and desktop plugin framework
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-shell
 Source0:        %{url}/archive/%{version}/dde-shell-%{version}.tar.gz
 Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-shell/01-optional-examples.patch
 Patch1:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-shell/02-strip-usr-include.patch
+Patch2:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-shell/03-tray-popup-lifecycle.patch
+Patch3:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/dde-shell/04-fix-hidden-dock-black-band.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -112,6 +114,27 @@ This package contains the dde-shell headers and CMake configuration.
 %{_libdir}/cmake/DDEShellDock/
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-3
+- Fix the black strip left after the dock smart-hides: make the 15px
+  TreeLandDockWakeUpArea truly translucent by setting
+  WA_TranslucentBackground and WA_NoSystemBackground before winId().
+  The previous attempt changed dock decoration/content, but treeland-debug
+  showed the strip is a separate opaque wake-up layer surface.
+
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-2
+- Do not paint the hidden dock surface: disable window shadow, border and
+  blur in Hide state and hide the QML content when the window is hidden.
+  This attempted to remove the dark strip left at the screen edge on
+  Qt 6.11 after the dock smart-hides.
+
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-1
+- Update to 6.2.2.
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-6
+- Close tray popup hosts on PluginPopup.aboutToDestroy, because
+  ShellSurfaceItemProxy.onSurfaceDestroyed is not emitted for plugin
+  popup teardown.  This fixes empty menu, panel, tooltip and quick-panel
+  frames left behind after an application exits.
+
 * Fri Nov 27 2026 Fedora DDE Remix <fedora-dde-remix@users.noreply.github.com> - 6.2.1-5
 - Preserve Fedora C++ build flags while suppressing deprecated declarations.
 - Remove the global PIE override; retain CMake shared-library PIC handling.

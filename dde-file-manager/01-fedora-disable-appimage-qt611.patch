@@ -31,7 +31,7 @@ diff --git a/cmake/DFMLibraryConfig.cmake b/cmake/DFMLibraryConfig.cmake
 -            libappimage
              PkgConfig::MINIZIP
      )
-     
+ 
 diff --git a/src/dfm-base/utils/thumbnail/thumbnailcreators.cpp b/src/dfm-base/utils/thumbnail/thumbnailcreators.cpp
 --- a/src/dfm-base/utils/thumbnail/thumbnailcreators.cpp
 +++ b/src/dfm-base/utils/thumbnail/thumbnailcreators.cpp
@@ -65,16 +65,4 @@ diff --git a/src/dfm-base/utils/thumbnail/thumbnailcreators.cpp b/src/dfm-base/u
  }
  
  QImage ThumbnailCreators::pptxThumbnailCreator(const QString &filePath, ThumbnailSize size)
-diff --git a/src/plugins/filemanager/dfmplugin-disk-encrypt-entry/utils/encryptutils.cpp b/src/plugins/filemanager/dfmplugin-disk-encrypt-entry/utils/encryptutils.cpp
---- a/src/plugins/filemanager/dfmplugin-disk-encrypt-entry/utils/encryptutils.cpp
-+++ b/src/plugins/filemanager/dfmplugin-disk-encrypt-entry/utils/encryptutils.cpp
-@@ -688,7 +688,7 @@
-         if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9')) {
-             encoded.append(ch);
-         } else {
--            encoded.append(QString("_%1").arg(ch.unicode(), 2, 16, QChar('0')));
-+            encoded.append(QString("_%1").arg(static_cast<uint>(ch.unicode()), 2, 16, QChar('0')));
-         }
-     }
-     return encoded;
-*** End of patch
+

@@ -28,6 +28,12 @@ the pre-release version `6.2.2-0.1.20261120gitf22b96b`, so the next released
 `6.2.2` tarball naturally supersedes it.  At that release, restore the normal
 release tarball URL and drop the snapshot release.
 
+Update 2026-12-02: the upstream `6.2.2` tag was created on the
+`develop/2500u3` release branch, but that branch does not contain the
+`dde-global-shortcuts-provider` / `xdg-desktop-portal` shortcut provider
+chain that is only on `master` after `f22b96b`.  The snapshot pin therefore
+stays until the release branch (or a later tag) includes it.
+
 ## deepin-fcitx5configtool-plugin
 
 - `src/CMakeLists.txt` and its subdirectories hard-code
@@ -66,16 +72,19 @@ release tarball URL and drop the snapshot release.
   has no `ActivateConnection2` method.
 - The frontend ignored the D-Bus reply error in the new-connection path, so
   clicking a Wi-Fi network silently did nothing on Fedora.
-- Suggested upstream fix: make the NetworkManager ABI a build-time choice
-  (`USE_DEEPIN_NM=ON/OFF`) instead of assuming Deepin's private extensions
-  are always present.  A runtime introspection check still cannot detect a
-  fork that keeps the same method name but changes the argument signature,
-  so it is not a complete ABI guarantee.
-- Local workaround: `02-nm-api-compat.patch` adds the `USE_DEEPIN_NM`
-  CMake option.  Fedora builds pass `OFF`, which filters unsupported
-  options, uses the standard activation methods, masks the private Reapply
-  flag, and logs activation errors instead of dropping them.  Deepin builds
-  pass `ON` and keep the private `ActivateConnection2` path unchanged.
+- Suggested upstream fix: use the existing `ENABLE_DEEPIN_NMQT=ON/OFF`
+  build-time switch instead of assuming Deepin's private extensions are
+  always present.  A runtime introspection check still cannot detect a fork
+  that keeps the same method name but changes the argument signature, so it
+  is not a complete ABI guarantee.
+- Local workaround: `02-nm-api-compat.patch` restores the missing
+  `ENABLE_DEEPIN_NMQT` CMake definition and uses the existing
+  `USE_DEEPIN_NMQT` macro.  The option defaults to `OFF`; Deepin 25's
+  `debian/rules` enables it unconditionally.  Fedora builds pass `OFF`,
+  which filters unsupported options, uses the standard activation methods,
+  masks the private Reapply flag, and logs activation errors instead of
+  dropping them.  Deepin builds keep `ON` and the private
+  `ActivateConnection2` path unchanged.
 - `network-service-plugin/src/system/nmaccess.cpp` passes
   `reapplyFlags` (DConfig default 2) to `Device.Reapply`.  Value 2 is the
   Deepin-only `PRESERVE_DHCP` extension; stock NetworkManager only accepts

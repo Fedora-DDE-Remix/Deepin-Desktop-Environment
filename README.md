@@ -26,7 +26,7 @@ file name follows the Fedora binary/source package name.
   repository (`.../refs/heads/main/<repo>/<patch>`); the same `.patch` file is
   kept next to the spec for local builds and `spectool -g`.
 - Fedora 45 provides newer Qt (6.11.2) than the Fedora 44 DTK specs; the DTK
-  specs here are therefore newer upstream releases (6.7.54) and supersede the
+  specs here are therefore newer upstream releases (6.7.55) and supersede the
   older Fedora 44/rawhide `dtk6*` builds by EVR in COPR.
 
 ## Build order
@@ -170,15 +170,17 @@ Apply it from the ISO kickstart or as a local integration step.
 
 ## Known Fedora-specific build workarounds
 
-- `dde-network-core` selects the NetworkManager ABI at build time with
-  `-DUSE_DEEPIN_NM=ON/OFF`.  Fedora builds pass `OFF`: stock NetworkManager
-  uses the standard `ActivateConnection` API, omits the unsupported `flags`
-  option, and masks the Deepin-only Reapply `PRESERVE_DHCP` flag.  Deepin
-  builds pass `ON` and keep the private `ActivateConnection2` path.  There is
-  no runtime probe, so a fork with the same method name but a different
-  signature cannot be misdetected.  The session
-  `org.deepin.service.SystemNetwork` service-name mismatch and hook path are
-  also corrected.
+- `dde-network-core` selects the NetworkManager ABI at build time with the
+  existing `-DENABLE_DEEPIN_NMQT=ON/OFF` switch, which defaults to `OFF`.
+  Deepin 25's `debian/rules` enables it unconditionally; Fedora builds pass
+  `OFF`:
+  stock NetworkManager uses the standard `ActivateConnection` API, omits the
+  unsupported `flags` option, and masks the Deepin-only Reapply
+  `PRESERVE_DHCP` flag.  Deepin builds pass `ON` and keep the private
+  `ActivateConnection2` path.  There is no runtime probe, so a fork with the
+  same method name but a different signature cannot be misdetected.  The
+  session `org.deepin.service.SystemNetwork` service-name mismatch and hook
+  path are also corrected.
 - The `dde-desktop` group requires `gnome-keyring`, so DDE can reach
   `org.freedesktop.secrets` for agent-owned WiFi/VPN credentials.
 - `dde-api` rewrites its installed `DDEAPIConfig.cmake` so it does not add

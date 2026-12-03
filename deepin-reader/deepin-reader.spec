@@ -1,6 +1,6 @@
 Name:           deepin-reader
-Version:        6.6.4
-Release:        2%{?dist}
+Version:        6.6.6
+Release:        1%{?dist}
 Summary:        Document viewer for the Deepin desktop environment
 
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later
@@ -81,6 +81,8 @@ documents.  PDF rendering is provided by the Deepin PDF library.
 %{_datadir}/mime/packages/xps.xml
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.6.6-1
+- Update to 6.6.6.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.6.4-2
 - Add cups-devel for the batch print helper.
 

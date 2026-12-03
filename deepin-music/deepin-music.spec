@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           deepin-music
-Version:        7.0.73
+Version:        7.0.74
 Release:        1%{?dist}
 Summary:        Music player for the Deepin desktop environment
 License:        GPL-3.0-or-later
@@ -76,6 +76,8 @@ strip --strip-unneeded %{buildroot}%{_libdir}/libdmusic.so.1.0.0
 %{_datadir}/dsg/configs/org.deepin.music/
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 7.0.74-1
+- Update to 7.0.74.
 * Mon Nov 23 2026 mozixun <mozixun@fedoraproject.org> - 7.0.73-1
 - Initial Fedora package using the system VLC, FFmpeg, TagLib, SDL2 and
   mpris-qt6 libraries.

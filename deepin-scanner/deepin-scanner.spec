@@ -1,6 +1,6 @@
 Name:           deepin-scanner
-Version:        0.1.26
-Release:        2%{?dist}
+Version:        0.1.27
+Release:        1%{?dist}
 Summary:        Document scanner for the Deepin desktop environment
 
 License:        GPL-3.0-or-later AND MIT
@@ -62,6 +62,8 @@ sed -i 's|/lib/qt${QT_VERSION_MAJOR}/bin/|%{_qt6_bindir}/|g' \
 %{_datadir}/icons/hicolor/scalable/apps/deepin-scanner.svg
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 0.1.27-1
+- Update to 0.1.27.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 0.1.26-2
 - Add Qt6LinguistTools for translation generation.
 

@@ -1,6 +1,6 @@
 Name:           dde-app-services
-Version:        1.0.47
-Release:        2%{?dist}
+Version:        1.0.48
+Release:        1%{?dist}
 Summary:        DConfig service and tools for DDE
 License:        LGPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-app-services
@@ -61,6 +61,8 @@ command line tool and the DConfig editor.
 %systemd_postun_with_restart dde-dconfig-daemon.service
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 1.0.48-1
+- Update to 1.0.48.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 1.0.47-2
 - Add the missing Dtk6Widget build dependency.
 

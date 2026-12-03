@@ -1,5 +1,5 @@
 Name:           deepin-voice-note
-Version:        6.6.7
+Version:        6.6.10
 Release:        1%{?dist}
 Summary:        Voice and text note application for the Deepin desktop
 
@@ -67,5 +67,7 @@ sed -i '1{/^#!/d}' \
 %{_datadir}/icons/hicolor/scalable/apps/deepin-voice-note.svg
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.6.10-1
+- Update to 6.6.10.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.6.7-1
 - Initial Fedora package.

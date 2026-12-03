@@ -1,6 +1,6 @@
 Name:           dde-file-manager
-Version:        6.6.7
-Release:        10%{?dist}
+Version:        6.6.13
+Release:        1%{?dist}
 Summary:        File manager for the Deepin desktop environment
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-file-manager
@@ -54,6 +54,7 @@ BuildRequires:  pkgconfig(libheif)
 BuildRequires:  pkgconfig(mount)
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  pkgconfig(md4c)
 BuildRequires:  pkgconfig(minizip)
 BuildRequires:  pkgconfig(polkit-qt6-1)
 BuildRequires:  pkgconfig(taglib)
@@ -221,6 +222,11 @@ fi
 %{_datadir}/dsg/configs/overrides/org.deepin.dde.treeland/org.deepin.dde.treeland.app/dde-trash/
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.6.13-1
+- Update to 6.6.13.
+- Refresh the libappimage disable patch; upstream now casts the
+  QString::arg value to int itself.
+- Require md4c for the new markdown preview plugin.
 * Fri Nov 27 2026 Fedora DDE Remix contributors - 6.6.7-10
 - Centralize the DPF event converter callback in the shared framework.
 - Rebuild the desktop and file-manager plugins together with the framework.

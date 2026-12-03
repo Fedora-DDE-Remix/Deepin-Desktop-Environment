@@ -79,6 +79,7 @@
       <packagereq type="mandatory">util-dfm-search</packagereq>
       <packagereq type="mandatory">vlc</packagereq>
       <packagereq type="mandatory">wireplumber</packagereq>
+      <packagereq type="mandatory">wl-clipboard</packagereq>
       <packagereq type="mandatory">xdg-desktop-portal</packagereq>
       <packagereq type="mandatory">xdg-desktop-portal-dde</packagereq>
       <packagereq type="mandatory">xdg-desktop-portal-gtk</packagereq>

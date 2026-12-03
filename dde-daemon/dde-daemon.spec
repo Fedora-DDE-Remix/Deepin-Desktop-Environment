@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           dde-daemon
-Version:        6.2.1
-Release:        12%{?dist}
+Version:        6.2.2
+Release:        1%{?dist}
 Summary:        Daemon handling the DDE session settings
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-daemon
@@ -131,6 +131,8 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-1
+- Update to 6.2.2.
 * Tue Nov 24 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-12
 - Use the automatically generated libddcutil soname dependency instead of
   an explicit library Requires.

@@ -1,24 +1,47 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 3e756a9..482d086 100644
+index 3e756a9..d3dc784 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -8,6 +8,16 @@ project(dde-network-core
+@@ -8,6 +8,7 @@ project(dde-network-core
    LANGUAGES CXX C
  )
  
-+# NetworkManager ABI policy.  Set at build time, not probed at runtime:
-+#   ON  - Deepin's patched NetworkManager with private extensions
-+#   OFF - stock NetworkManager (Fedora and other distributions)
-+option(USE_DEEPIN_NM "Use Deepin NetworkManager private extensions" OFF)
-+if(USE_DEEPIN_NM)
-+    add_definitions(-DUSE_DEEPIN_NM=1)
-+else()
-+    add_definitions(-DUSE_DEEPIN_NM=0)
-+endif()
-+
++option(ENABLE_DEEPIN_NMQT "enable nmqt patch on deepin" OFF)
  option(BUILD_TESTS "Build unit tests" OFF)
  option(BUILD_EXAMPLE "Build example programs" OFF)
  
+@@ -36,6 +37,10 @@ if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+     message(STATUS ${result})
+ endif()
+ 
++if (ENABLE_DEEPIN_NMQT)
++    add_definitions(-DUSE_DEEPIN_NMQT)
++endif()
++
+ message(STATUS DEEPIN_NMQT_TEST ": ${DEEPIN_NMQT_TEST}")
+ 
+ set(INTERFACE_VERSION "2.0")
+diff --git a/debian/rules b/debian/rules
+index 9d6cff4..1d1cb51 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -10,12 +10,10 @@ export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,-z
+ # reproducible编译参数
+ DEB_CMAKE_EXTRA_FLAGS += -DCMAKE_SKIP_BUILD_RPATH=ON
+ 
+-DISTRO = $(shell lsb_release -is)
+-ifeq ($(DISTRO),Deepin)
+-	ENABLE_DEEPIN_NMQT=ON
+-else
+-	ENABLE_DEEPIN_NMQT=OFF
+-endif
++# Deepin's NetworkManagerQt carries private API extensions.  This Debian
++# packaging targets Deepin, so always enable them here; other distributions
++# keep the CMake default of OFF and use the stock NetworkManager API.
++ENABLE_DEEPIN_NMQT=ON
+ 
+ VERSION = $(DEB_VERSION_UPSTREAM)
+ PACK_VER = $(shell echo $(VERSION) | awk -F'[+_~-]' '{print $$1}')
 diff --git a/net-view/operation/private/netmanagerthreadprivate.cpp b/net-view/operation/private/netmanagerthreadprivate.cpp
 index 6452648..d4b29f0 100644
 --- a/net-view/operation/private/netmanagerthreadprivate.cpp
@@ -69,10 +92,18 @@ index 6452648..d4b29f0 100644
              // case ConnectionSettings::Wired:
              // case ConnectionSettings::Vpn:
 diff --git a/net-view/operation/private/netwirelessconnect.cpp b/net-view/operation/private/netwirelessconnect.cpp
-index c553a87..bd8510e 100644
+index c553a87..65b1ed3 100644
 --- a/net-view/operation/private/netwirelessconnect.cpp
 +++ b/net-view/operation/private/netwirelessconnect.cpp
-@@ -422,7 +422,10 @@ void NetWirelessConnect::activateConnection()
+@@ -18,6 +18,7 @@
+ #include <wirelessdevice.h>
+ 
+ #include <QDBusMetaType>
++#include <QDBusPendingCallWatcher>
+ 
+ using namespace NetworkManager;
+ 
+@@ -422,7 +423,10 @@ void NetWirelessConnect::activateConnection()
          QVariantMap options;
          options.insert("persist", "memory");
          options.insert("flags", MANUAL);
@@ -84,15 +115,18 @@ index c553a87..bd8510e 100644
          return;
      }
      // 隐藏网络或设置过密码的需要update
-@@ -447,7 +450,10 @@ void NetWirelessConnect::activateConnection()
+@@ -447,7 +451,13 @@ void NetWirelessConnect::activateConnection()
          QVariantMap options;
          options.insert("persist", "memory");
          options.insert("flags", MANUAL);
 -        NetworkManager::activateConnection2(conn->path(), m_device->path(), accessPointPath, options);
 +        auto reply = NetworkManager::activateConnection2(conn->path(), m_device->path(), accessPointPath, options);
-+        reply.waitForFinished();
-+        if (reply.isError())
-+            qCWarning(DNC) << "Failed to activate connection:" << reply.error().message();
++        auto *watcher = new QDBusPendingCallWatcher(reply, this);
++        connect(watcher, &QDBusPendingCallWatcher::finished, watcher, [watcher]() {
++            if (watcher->isError())
++                qCWarning(DNC) << "Failed to activate connection:" << watcher->error().message();
++            watcher->deleteLater();
++        });
      }
  }
  
@@ -132,21 +166,20 @@ index fdd1e6b..b5c7b8f 100644
          setWindowFlags(Qt::WindowStaysOnTopHint | Qt::Tool);
      }
 diff --git a/network-service-plugin/src/session/networksecretagent.cpp b/network-service-plugin/src/session/networksecretagent.cpp
-index 7dd9169..8096c11 100644
+index 7dd9169..bd16e8e 100644
 --- a/network-service-plugin/src/session/networksecretagent.cpp
 +++ b/network-service-plugin/src/session/networksecretagent.cpp
-@@ -700,9 +700,12 @@ bool NetworkSecretAgent::processGetSecrets(SecretsRequest &request)
+@@ -700,9 +700,10 @@ bool NetworkSecretAgent::processGetSecrets(SecretsRequest &request)
                      setting.insert(secretKey, secretStr);
                  } else if (allowInteraction && isMustAsk(request.connection, request.settingName, secretKey)) {
                      askItems.append(secretKey);
 -                    if (!secretStr.isEmpty()) {
+-                        propMap.insert(secretKey, secretStr);
+-                    }
 +                    // Do not pre-fill the old secret when NetworkManager asks
 +                    // for a new one after an authentication failure.  Keeping
 +                    // the old value makes it far too easy to resend the same
 +                    // wrong password and loop forever.
-+                    if (!requestNew && !secretStr.isEmpty())
-                         propMap.insert(secretKey, secretStr);
--                    }
                  }
              } break;
              case Setting::AgentOwned:
@@ -239,10 +272,10 @@ index 25c2628..c2fd0d7 100644
          connect(watcher, &QDBusPendingCallWatcher::finished, this, [watcher, accessPoint, this](QDBusPendingCallWatcher *wSelf) {
              QDBusPendingReply<QDBusObjectPath> reply = *wSelf;
 diff --git a/src/impl/networkmanager/nmnetworkmanager.cpp b/src/impl/networkmanager/nmnetworkmanager.cpp
-index c77c46c..757d5f9 100644
+index c77c46c..ade6fed 100644
 --- a/src/impl/networkmanager/nmnetworkmanager.cpp
 +++ b/src/impl/networkmanager/nmnetworkmanager.cpp
-@@ -4,25 +4,76 @@
+@@ -4,25 +4,78 @@
  #include "nmnetworkmanager.h"
  
  #include <QDBusConnection>
@@ -261,6 +294,15 @@ index c77c46c..757d5f9 100644
  
 -QDBusPendingReply<QDBusObjectPath> activateConnection2(const QString &connectionUni, const QString &interfaceUni, const QString &connectionParameter, const QVariantMap &options)
 +QVariantMap compatActivateOptions(const QVariantMap &options)
++{
++    QVariantMap result = options;
++#ifndef USE_DEEPIN_NMQT
++    result.remove(QStringLiteral("flags"));
++#endif
++    return result;
++}
++
++uint compatReapplyFlags(uint flags)
  {
 -    QString extra_interface_parameter = interfaceUni;
 -    QString extra_connection_parameter = connectionParameter;
@@ -269,21 +311,21 @@ index c77c46c..757d5f9 100644
 -    }
 -    if (extra_connection_parameter.isEmpty()) {
 -        extra_connection_parameter = QLatin1String("/");
-+    QVariantMap result = options;
-+    if constexpr (USE_DEEPIN_NM == 0)
-+        result.remove(QStringLiteral("flags"));
-+    return result;
-+}
-+
-+uint compatReapplyFlags(uint flags)
-+{
-+    if constexpr (USE_DEEPIN_NM != 0)
-+        return flags;
-+
+-    }
+-    // TODO store error code
+-    QDBusObjectPath connPath(connectionUni);
+-    QDBusObjectPath interfacePath(interfaceUni);
+-
+-    QDBusMessage msg = QDBusMessage::createMethodCall("org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager", "org.freedesktop.NetworkManager", "ActivateConnection2");
+-    msg << connPath << QDBusObjectPath(extra_interface_parameter) << QDBusObjectPath(extra_connection_parameter) << options;
++#ifdef USE_DEEPIN_NMQT
++    return flags;
++#else
 +    // Keep only the standard PRESERVE_EXTERNAL_IP bit.  In particular, do
 +    // not pass the Deepin-only PRESERVE_DHCP value (0x2), which stock
 +    // NetworkManager rejects with "Invalid flags specified".
 +    return flags & 0x1u;
++#endif
 +}
 +
 +QDBusPendingReply<QDBusObjectPath> activateConnection2(const QString &connectionUni,
@@ -291,33 +333,27 @@ index c77c46c..757d5f9 100644
 +                                                       const QString &connectionParameter,
 +                                                       const QVariantMap &options)
 +{
++#ifdef USE_DEEPIN_NMQT
++    QDBusMessage msg = QDBusMessage::createMethodCall(
++            QStringLiteral("org.freedesktop.NetworkManager"),
++            QStringLiteral("/org/freedesktop/NetworkManager"),
++            QStringLiteral("org.freedesktop.NetworkManager"),
++            QStringLiteral("ActivateConnection2"));
++    msg << QDBusObjectPath(connectionUni)
++        << QDBusObjectPath(objectPathOrRoot(interfaceUni))
++        << QDBusObjectPath(objectPathOrRoot(connectionParameter))
++        << options;
+     return QDBusConnection::systemBus().asyncCall(msg);
++#else
 +    Q_UNUSED(options);
 +
-+    if constexpr (USE_DEEPIN_NM != 0) {
-+        QDBusMessage msg = QDBusMessage::createMethodCall(
-+                QStringLiteral("org.freedesktop.NetworkManager"),
-+                QStringLiteral("/org/freedesktop/NetworkManager"),
-+                QStringLiteral("org.freedesktop.NetworkManager"),
-+                QStringLiteral("ActivateConnection2"));
-+        msg << QDBusObjectPath(connectionUni)
-+            << QDBusObjectPath(objectPathOrRoot(interfaceUni))
-+            << QDBusObjectPath(objectPathOrRoot(connectionParameter))
-+            << options;
-+        return QDBusConnection::systemBus().asyncCall(msg);
-     }
--    // TODO store error code
--    QDBusObjectPath connPath(connectionUni);
--    QDBusObjectPath interfacePath(interfaceUni);
- 
--    QDBusMessage msg = QDBusMessage::createMethodCall("org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager", "org.freedesktop.NetworkManager", "ActivateConnection2");
--    msg << connPath << QDBusObjectPath(extra_interface_parameter) << QDBusObjectPath(extra_connection_parameter) << options;
--    return QDBusConnection::systemBus().asyncCall(msg);
 +    // Stock NetworkManager has no ActivateConnection2.  The extra options
 +    // are Deepin extension metadata and can be ignored for the standard
 +    // ActivateConnection call.
 +    return activateConnection(connectionUni,
 +                              objectPathOrRoot(interfaceUni),
 +                              objectPathOrRoot(connectionParameter));
++#endif
  }
 +
 +QDBusPendingReply<QDBusObjectPath, QDBusObjectPath, QVariantMap>
@@ -334,10 +370,10 @@ index c77c46c..757d5f9 100644
 +
  } // namespace NetworkManager
 diff --git a/src/impl/networkmanager/nmnetworkmanager.h b/src/impl/networkmanager/nmnetworkmanager.h
-index eb4955f..0e84173 100644
+index eb4955f..f8ae03b 100644
 --- a/src/impl/networkmanager/nmnetworkmanager.h
 +++ b/src/impl/networkmanager/nmnetworkmanager.h
-@@ -4,9 +4,55 @@
+@@ -4,9 +4,57 @@
  
  #ifndef NETWORKMANAGER_H
  #define NETWORKMANAGER_H
@@ -347,11 +383,13 @@ index eb4955f..0e84173 100644
 +
 +#include <networkmanagerqt/manager.h>
 +
-+// Build-time NetworkManager ABI policy.  CMake sets this to 1 when
-+// USE_DEEPIN_NM is enabled and to 0 otherwise.  The public build defaults
-+// to the stock API; Deepin packages must pass -DUSE_DEEPIN_NM=ON.
-+#ifndef USE_DEEPIN_NM
-+#define USE_DEEPIN_NM 0
++// ENABLE_DEEPIN_NMQT is the existing build-time switch for Deepin's
++// patched NetworkManagerQt.  CMake defines USE_DEEPIN_NMQT when it is ON;
++// stock NetworkManager builds, including Fedora's, leave it undefined.
++#ifdef USE_DEEPIN_NMQT
++inline constexpr bool useDeepinNmqt = true;
++#else
++inline constexpr bool useDeepinNmqt = false;
 +#endif
  
  namespace NetworkManager {
@@ -364,7 +402,7 @@ index eb4955f..0e84173 100644
 +// is no runtime introspection cost or ambiguity about the ABI.
 +inline constexpr bool supportsActivateConnection2()
 +{
-+    return USE_DEEPIN_NM != 0;
++    return useDeepinNmqt;
 +}
 +
 +// Remove options that only the Deepin NetworkManager fork understands.

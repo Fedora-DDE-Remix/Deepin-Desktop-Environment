@@ -1,7 +1,7 @@
 %global srcname dde-qtintegration
 
 Name:           deepin-qt6integration
-Version:        6.7.54
+Version:        6.7.55
 Release:        1%{?dist}
 Summary:        Qt 6 platform integration plugins for the Deepin desktop
 License:        GPL-3.0-or-later
@@ -53,5 +53,7 @@ image format plugins and the Chameleon widget style.
 %{_qt6_plugindir}/styles/libchameleon.so
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.7.55-1
+- Update to 6.7.55.
 * Sat Nov 21 2026 mozixun <mozixun@fedoraproject.org> - 6.7.54-1
 - Initial Fedora package (Qt 6 only).

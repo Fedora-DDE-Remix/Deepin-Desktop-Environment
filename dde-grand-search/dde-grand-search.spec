@@ -1,5 +1,5 @@
 Name:           dde-grand-search
-Version:        6.1.3
+Version:        6.1.5
 Release:        1%{?dist}
 Summary:        Global search service for the Deepin desktop environment
 License:        GPL-3.0-or-later
@@ -105,5 +105,7 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_datadir}/deepin-service-manager/other/grand-search-daemon.json
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.1.5-1
+- Update to 6.1.5.
 * Mon Nov 23 2026 mozixun <mozixun@fedoraproject.org> - 6.1.3-1
 - Initial Fedora package for DDE 25/Treeland.

@@ -1,8 +1,8 @@
 %global srcname dtkdeclarative
 
 Name:           dtk6declarative
-Version:        6.7.54
-Release:        2%{?dist}
+Version:        6.7.55
+Release:        1%{?dist}
 Summary:        Deepin widget development toolkit based on QtQuick/QtQml
 License:        LGPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dtkdeclarative
@@ -77,6 +77,8 @@ This package contains development files for %{name}.
 %{_datadir}/qtcreator/templates/wizards/projects/qml6-app-template/
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.7.55-1
+- Update to 6.7.55.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.7.54-2
 - Fix the QML DTK.makeIconPalette() crash with Qt 6.11.
 

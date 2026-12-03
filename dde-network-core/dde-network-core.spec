@@ -1,6 +1,6 @@
 Name:           dde-network-core
-Version:        6.2.1
-Release:        6%{?dist}
+Version:        6.2.2
+Release:        1%{?dist}
 Summary:        DDE network library, service and desktop plugins
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-network-core
@@ -95,7 +95,7 @@ The network tray plugin for the DDE dock.
   -DBUILD_TESTS=OFF \
   -DBUILD_EXAMPLE=OFF \
   -DBUILD_DSS_PLUGIN=OFF \
-  -DUSE_DEEPIN_NM=OFF \
+  -DENABLE_DEEPIN_NMQT=OFF \
   -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
   -DCMAKE_INSTALL_LOCALSTATEDIR=%{_localstatedir}
 %cmake_build
@@ -135,10 +135,22 @@ The network tray plugin for the DDE dock.
 %{_datadir}/dde-dock/icons/dcc-setting/dcc-network.dci
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-1
+- Update to 6.2.2.
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-8
+- Keep ENABLE_DEEPIN_NMQT defaulting to OFF for standard GNU/Linux
+  builds and enable it unconditionally in debian/rules for Deepin 25.
+  Fedora still passes OFF.
+
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-7
+- Use the existing ENABLE_DEEPIN_NMQT switch and keep activation D-Bus
+  calls asynchronous.
+
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-6
-- Select the NetworkManager ABI at build time with USE_DEEPIN_NM instead
-  of probing it at runtime.  Fedora builds use the stock API; Deepin builds
-  keep the private ActivateConnection2 path.
+- Select the NetworkManager ABI at build time with the existing
+  ENABLE_DEEPIN_NMQT switch instead of probing it at runtime.  Fedora
+  builds use the stock API; Deepin builds keep the private
+  ActivateConnection2 path.
 
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-5
 - Consolidate all DDE-side NetworkManager compatibility changes into

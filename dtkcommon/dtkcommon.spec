@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           dtkcommon
-Version:        6.7.54
-Release:        2%{?dist}
+Version:        6.7.55
+Release:        1%{?dist}
 Summary:        A public project for building DTK libraries
 License:        BSD-3-Clause
 URL:            https://github.com/linuxdeepin/dtkcommon
@@ -45,6 +45,8 @@ This package contains the DTK CMake helper modules.
 %{_libdir}/cmake/DtkBuildHelper/
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.7.55-1
+- Update to 6.7.55.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.7.54-2
 - Require ninja-build for the Ninja CMake generator.
 

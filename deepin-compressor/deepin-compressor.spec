@@ -1,10 +1,13 @@
 Name:           deepin-compressor
-Version:        6.5.38
-Release:        3%{?dist}
+Version:        6.5.41
+Release:        2%{?dist}
 Summary:        Archive manager for the Deepin desktop environment
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MPL-1.1
 URL:            https://github.com/linuxdeepin/deepin-compressor
 Source0:        %{url}/archive/%{version}/deepin-compressor-%{version}.tar.gz
+Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/deepin-compressor/01-fix-small-deflate.patch
+Patch1:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/deepin-compressor/02-use-libzip-for-extraction.patch
+Patch2:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/deepin-compressor/03-fix-plugin-library-path.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -57,7 +60,6 @@ sed -i 's|/lib/qt${QT_VERSION_MAJOR}/bin/lrelease|%{_qt6_bindir}/lrelease|' cmak
 %doc README.md
 %{_bindir}/deepin-compressor
 %{_prefix}/lib/deepin-compressor/pzip
-%{_prefix}/lib/deepin-compressor/punzip
 %{_libdir}/deepin-compressor/plugins/
 %{_datadir}/applications/deepin-compressor.desktop
 %{_datadir}/applications/context-menus/
@@ -70,6 +72,19 @@ sed -i 's|/lib/qt${QT_VERSION_MAJOR}/bin/lrelease|%{_qt6_bindir}/lrelease|' cmak
 %{_datadir}/mime/packages/deepin-compressor.xml
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.5.41-2
+- Add Qt's LibrariesPath to the archive plugin search paths.  The
+  hard-coded /usr/lib missed /usr/lib64/deepin-compressor/plugins on
+  Fedora, so no archive plugin was found and ZIPs reported a plugin error.
+- Always use libzip for ZIP reading and extraction.  The clipzip plugin is
+  write-only and upstream no longer installs its unsafe punzip extractor.
+- Store very small deflate blocks verbatim.  The custom pzip encoder
+  produced zero-filled data for files smaller than 20 bytes, so ZIPs
+  created by deepin-compressor failed CRC checks when extracted.
+
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.5.41-1
+- Update to 6.5.41.
+
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.5.38-3
 - Add minizip-ng-compat-devel for the minizip plugin.
 

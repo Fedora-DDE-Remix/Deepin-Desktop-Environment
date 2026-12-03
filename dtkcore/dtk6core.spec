@@ -1,8 +1,8 @@
 %global srcname dtkcore
 
 Name:           dtk6core
-Version:        6.7.54
-Release:        2%{?dist}
+Version:        6.7.55
+Release:        1%{?dist}
 Summary:        Deepin tool kit core modules
 License:        LGPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dtkcore
@@ -68,6 +68,8 @@ sed -i 's|/etc/os-version|/etc/dde-version|' src/dsysinfo.cpp
 %{_qt6_archdatadir}/mkspecs/features/*.prf
 
 %changelog
+* Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.7.55-1
+- Update to 6.7.55.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.7.54-2
 - Do not require a 6.7.54 CMake version from dtk6log; upstream's CMake
   package version is 0.7.54.
