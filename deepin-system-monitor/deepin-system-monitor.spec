@@ -1,12 +1,13 @@
 Name:           deepin-system-monitor
 Version:        6.5.51
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        System monitor for the Deepin desktop environment
 
 License:        GPL-3.0-or-later AND MIT AND LGPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/deepin-system-monitor
 Source0:        %{url}/archive/%{version}/deepin-system-monitor-%{version}.tar.gz
 Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/deepin-system-monitor/01-skip-ts-convert.patch
+Patch1:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/deepin-system-monitor/02-system-monitor-tray-carrier.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -101,6 +102,11 @@ system load in the panel.
 %{_datadir}/polkit-1/actions/org.deepin.deepin-system-monitor-system-server.policy
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 6.5.51-2
+- Give the V3 dde-shell system monitor tray carrier a dedicated item key
+  and hide it through the dock hidden-surface mechanism, so it no longer
+  collides with the legacy V2 system monitor icon.
+
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.5.51-1
 - Update to 6.5.51.
 - Build the new dde-shell monitor plugin and add its Qt Qml/Quick/Network
