@@ -1,11 +1,11 @@
 %global debug_package %{nil}
 
-%global commit 49aaf0daf393161061a477177ed5807103f3fa19
-%global shortcommit 49aaf0d
+%global commit fb20de31094f5e6104db1af6fcce692297c690e2
+%global shortcommit fb20de3
 
 Name:           treeland
 Version:        0.12.2
-Release:        2.20261202git%{shortcommit}%{?dist}
+Release:        3.20261203git%{shortcommit}%{?dist}
 Summary:        Wayland compositor for the Deepin desktop environment
 License:        (Apache-2.0 OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND MIT AND CC0-1.0
 URL:            https://github.com/Fedora-Remix-DDE/treeland-enhanced
@@ -45,6 +45,7 @@ BuildRequires:  cmake(Dtk6Declarative)
 BuildRequires:  cmake(Dtk6SystemSettings)
 BuildRequires:  cmake(DDM) >= 0.5.0
 BuildRequires:  pkgconfig(dde-wlroots) >= 0.20.2
+BuildRequires:  dde-wlroots-devel >= 0.20.2-3
 BuildRequires:  cmake(TreelandProtocols) >= 0.9.0
 BuildRequires:  pkgconfig(libseat) >= 0.2.0
 BuildRequires:  pkgconfig(libudev)
@@ -188,6 +189,12 @@ environment.  It integrates with DDM for the greeter and lock screen.
 #   dh_installsystemd --no-start --no-stop-on-upgrade
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 0.12.2-3.20261203gitfb20de3
+- Track the latest treeland-enhanced master for the Vulkan/GLES2/Pixman
+  fallback chain, Qt Quick Vulkan integration, Xwayland stacking and
+  input-method fixes.
+- Build against the new dde-wlroots Vulkan render-buffer API.
+
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 0.12.2-2.20261202git49aaf0d
 - Do not restart the running Treeland compositor on package upgrade.
   Match Debian's dh_installsystemd --no-start --no-stop-on-upgrade.

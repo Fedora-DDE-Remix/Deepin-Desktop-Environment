@@ -1,10 +1,10 @@
-%global commit 554d1a852b9844999a9138400e7e94f01087f58b
-%global shortcommit 554d1a8
+%global commit 7346ac00e3bdaff29d2b1dd4d65a02e1de864fd4
+%global shortcommit 7346ac0
 %global debug_package %{nil}
 
 Name:           dde-wlroots
 Version:        0.20.2
-Release:        2.20261126git%{shortcommit}%{?dist}
+Release:        3.20261203git%{shortcommit}%{?dist}
 Summary:        Static wlroots build for Treeland and Waylib
 License:        MIT AND (Apache-2.0 OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only)
 URL:            https://github.com/Fedora-DDE-Remix/dde-wlroots-enhanced
@@ -87,6 +87,11 @@ build Treeland and Waylib.  There is no dde-wlroots shared library.
 %{_libdir}/pkgconfig/dde-wlroots.pc
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 0.20.2-3.20261203git7346ac0
+- Track the latest dde-wlroots-enhanced master for the Vulkan/Qt Quick
+  texture bridge and sampleable Vulkan render buffers required by the
+  updated Treeland.
+
 * Mon Nov 30 2026 mozixun <mozixun@fedoraproject.org> - 0.20.2-2.20261126git554d1a8
 - Track the Fedora-DDE-Remix dde-wlroots-enhanced master branch.
 
