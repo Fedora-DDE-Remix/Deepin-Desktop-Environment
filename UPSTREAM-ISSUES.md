@@ -14,6 +14,9 @@ The packaging now follows these maintained forks:
   branch `master`.
 - `xdg-desktop-portal-dde`: `https://github.com/LFRon/xdg-desktop-portal-dde.git`,
   branch `master`.
+- `dde-clipboard`: `https://github.com/LFRon/dde-clipboard-fix.git`, branch
+  `fix/screenshot-copy`, pinned at commit
+  `6c112622355b7bc5a6a706dac1cecda3eead0a50` (2026-12-03).
 
 `xdg-desktop-portal-dde` is the DDE backend for the distro-provided
 `xdg-desktop-portal` and is a mandatory package in the `dde-desktop` group.
@@ -33,6 +36,22 @@ Update 2026-12-02: the upstream `6.2.2` tag was created on the
 `dde-global-shortcuts-provider` / `xdg-desktop-portal` shortcut provider
 chain that is only on `master` after `f22b96b`.  The snapshot pin therefore
 stays until the release branch (or a later tag) includes it.
+
+## dde-clipboard / Xwayland screenshot copy
+
+- `WlrDataControlClipboardInterface::onSourceSend()` served the selected data
+  with a single `QFile::write()`.  The requestor owns the pipe,
+  and Xwayland creates non-blocking pipe ends for selection transfers.  A
+  screenshot larger than the pipe buffer is therefore truncated at `EAGAIN`
+  and reaches the client as incomplete, garbled image data.
+- Suggested upstream fix: retry short writes and wait for `POLLOUT` on
+  `EAGAIN`, consume `SIGPIPE` on a requestor abort, and serve the stored raw
+  bytes for exact image MIME requests instead of re-encoding through
+  `QImageWriter`.
+- Local packaging: the `LFRon/dde-clipboard-fix` `fix/screenshot-copy` branch
+  carries the fix.  The source is pinned to commit
+  `6c112622355b7bc5a6a706dac1cecda3eead0a50`, based on upstream 6.1.39, until
+  the change is merged upstream.
 
 ## deepin-fcitx5configtool-plugin
 

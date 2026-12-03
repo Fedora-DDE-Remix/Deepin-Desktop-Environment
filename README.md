@@ -190,6 +190,9 @@ Apply it from the ISO kickstart or as a local integration step.
   `FindOpenGL`/`FindX11` imported targets.  It also builds with `-fPIE` and
   without deprecation-as-error.  These are Fedora build adaptations, not
   behavioural DDE changes.
+- `dde-clipboard` tracks the `LFRon/dde-clipboard-fix` `fix/screenshot-copy`
+  branch until its fix for large screenshot payloads over non-blocking
+  Xwayland selection pipes is merged upstream.
 - `deepin-fcitx5configtool-plugin` carries a build patch for Fedora fcitx5
   5.1.23 (C++20, Fcitx5 Utils include and `stringutils.h`) because upstream
   hard-codes C++17 in several subdirectories.

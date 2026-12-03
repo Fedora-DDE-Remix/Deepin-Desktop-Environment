@@ -1,10 +1,13 @@
+%global commit 6c112622355b7bc5a6a706dac1cecda3eead0a50
+%global shortcommit 6c11262
+
 Name:           dde-clipboard
 Version:        6.1.39
-Release:        5%{?dist}
+Release:        6.20261203git%{shortcommit}%{?dist}
 Summary:        Clipboard history service for DDE
 License:        GPL-3.0-or-later
-URL:            https://github.com/linuxdeepin/dde-clipboard
-Source0:        %{url}/archive/%{version}/dde-clipboard-%{version}.tar.gz
+URL:            https://github.com/LFRon/dde-clipboard-fix
+Source0:        %{url}/archive/%{commit}/dde-clipboard-fix-%{commit}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -41,7 +44,7 @@ dde-clipboard provides clipboard history, a clipboard daemon and the dock
 clipboard plugin.
 
 %prep
-%autosetup -n dde-clipboard-%{version} -p1
+%autosetup -n dde-clipboard-fix-%{commit} -p1
 
 %build
 %cmake -GNinja
@@ -67,6 +70,11 @@ clipboard plugin.
 %{_userunitdir}/dde-clipboard-daemon.service
 
 %changelog
+* Thu Dec 03 2026 mozixun <mozixun@fedoraproject.org> - 6.1.39-6.20261203git6c11262
+- Track the LFRon dde-clipboard-fix fix/screenshot-copy branch at commit
+  6c11262 to deliver large screenshot payloads through non-blocking
+  Xwayland selection pipes without truncation.
+
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.1.39-5
 - Add Qt6Test/gtest-devel for the unconditionally built unit tests.
 
