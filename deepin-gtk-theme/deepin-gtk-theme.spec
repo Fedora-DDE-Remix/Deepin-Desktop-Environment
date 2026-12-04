@@ -1,6 +1,6 @@
 Name:           deepin-gtk-theme
 Version:        25.3.7
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Deepin GTK themes
 
 License:        GPL-3.0-or-later
@@ -34,6 +34,12 @@ applications and GTK applications on the DDE desktop.
 %{_datadir}/themes/deepin-dark/
 
 %changelog
+* Fri Dec 04 2026 mozixun <mozixun@fedoraproject.org> - 25.3.7-3
+- Scope the .default-decoration right-side margin reset to default
+  client-side titlebars instead of applying it to every headerbar.
+  Regular GTK headerbars keep the theme's original flush close-button
+  alignment, while default titlebars still avoid overflow.
+
 * Fri Dec 04 2026 mozixun <mozixun@fedoraproject.org> - 25.3.7-2
 - Let GTK3 default client-side titlebars use the theme's normal headerbar
   button sizing instead of the compact .default-decoration override.
