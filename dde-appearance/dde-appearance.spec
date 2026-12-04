@@ -1,10 +1,11 @@
 Name:           dde-appearance
 Version:        6.2.2
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Appearance service for the Deepin desktop environment
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/dde-appearance
 Source0:        %{url}/archive/%{version}/dde-appearance-%{version}.tar.gz
+Patch0:         https://raw.githubusercontent.com/Fedora-Remix-DDE/Deepin-Desktop-Environment/refs/heads/main/dde-appearance/01-gtk-wayland-settings.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -35,6 +36,7 @@ BuildRequires:  pkgconfig(xcb-cursor)
 
 Requires:       deepin-service-manager
 Requires:       gsettings-qt6
+Requires:       gsettings-desktop-schemas
 Requires:       gtk3
 Requires:       fontconfig
 
@@ -66,6 +68,20 @@ fonts, wallpapers and the fake window manager used by Treeland sessions.
 %{_userunitdir}/dde-fakewm.service
 
 %changelog
+* Fri Dec 04 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-3
+- Fix the GSettings write path: QGSettings uses camelCase key names
+  (gtkTheme, iconTheme, fontName, cursorTheme, cursorSize, colorScheme,
+  buttonLayout).  The previous dash-separated names made keys() lookups
+  fail and set() silently do nothing, so only settings.ini was updated
+  and native GTK3/Wayland applications kept using Adwaita.
+
+* Fri Dec 04 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-2
+- Sync GTK theme, icon, font, cursor and window button layout to
+  standard GSettings and GTK settings.ini on Treeland, so native
+  GTK3/GTK4 and Linglong/Flatpak applications see the DDE appearance
+  instead of Adwaita and a close-only caption button set.
+- Create GTK settings.ini on first use instead of silently skipping it.
+
 * Wed Dec 02 2026 mozixun <mozixun@fedoraproject.org> - 6.2.2-1
 - Update to 6.2.2.
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 6.2.1-2
