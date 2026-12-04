@@ -1,12 +1,13 @@
 Name:           deepin-gtk-theme
 Version:        25.3.7
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Deepin GTK themes
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/linuxdeepin/deepin-gtk-theme
 Source0:        %{url}/archive/%{version}/deepin-gtk-theme-%{version}.tar.gz
-Patch0:         https://raw.githubusercontent.com/Fedora-DDE-Remix/Deepin-Desktop-Environment/refs/heads/main/deepin-gtk-theme/01-fsf-address.patch
+Patch0:         https://raw.githubusercontent.com/Fedora-Remix-DDE/Deepin-Desktop-Environment/refs/heads/main/deepin-gtk-theme/01-fsf-address.patch
+Patch1:         https://raw.githubusercontent.com/Fedora-Remix-DDE/Deepin-Desktop-Environment/refs/heads/main/deepin-gtk-theme/02-headerbar-default-decoration.patch
 BuildArch:      noarch
 
 BuildRequires:  make
@@ -33,5 +34,12 @@ applications and GTK applications on the DDE desktop.
 %{_datadir}/themes/deepin-dark/
 
 %changelog
+* Fri Dec 04 2026 mozixun <mozixun@fedoraproject.org> - 25.3.7-2
+- Let GTK3 default client-side titlebars use the theme's normal headerbar
+  button sizing instead of the compact .default-decoration override.
+  Flutter/GTK apps now get the theme's 40px window buttons instead of
+  16px buttons, and the close button stays inside the titlebar after the
+  negative right margin is removed.
+
 * Sun Nov 22 2026 mozixun <mozixun@fedoraproject.org> - 25.3.7-1
 - Initial Fedora package.
