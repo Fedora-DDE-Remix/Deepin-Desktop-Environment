@@ -144,6 +144,48 @@ stays until the release branch (or a later tag) includes it.
   `-DCMAKE_CXX_FLAGS="-Wno-deprecated-declarations -fPIE"`.  These are
   distro build adaptations, not behavioural changes.
 
+## deepin-gtk-theme / GTK3 client-side decorations
+
+- The theme ships a compact override for the window buttons in the
+  titlebar that GTK creates for a `GtkWindow`:
+
+  ```css
+  headerbar.default-decoration button.titlebutton,
+  .titlebar.default-decoration button.titlebutton {
+      padding: 0 0px;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+  }
+  ```
+
+  GTK3 tags its automatically generated titlebar with
+  `default-decoration`; Flutter's GTK shell uses the same path.  The
+  override shrinks the normal 40px window buttons to 16x16 with about
+  22px spacing, so the close button is cramped against the right edge.
+  Restoring the normal button size without changing the negative margin
+  then pushes it outside the titlebar.
+
+- The same CSS uses `headerbar box.right { margin-right: -7px; }` (and
+  `-3px` in the dark variants) to pull the close button flush with the
+  window edge.  With the compact override removed, the regular 40px button
+  plus that negative margin places the button outside the titlebar.
+
+- Applying the margin reset globally fixes the overflow but moves every
+  regular headerbar 7px away from the edge; d-feet exposes the regression.
+
+- Suggested upstream fix: drop the compact `.default-decoration` button
+  override and either remove the negative margin for `.default-decoration`
+  only or stop using it for toolkits that generate their own titlebar.
+  Keep the regular headerbar metrics unchanged.
+
+- Local workaround: `02-headerbar-default-decoration.patch` removes the
+  compact rules from all four GTK3 CSS files, keeps the original
+  `-7px`/`-3px` margins on regular headerbars, and adds a scoped
+  `margin-right: 0px` for `headerbar.default-decoration box.right` and
+  `.titlebar.default-decoration box.right`.  Packaged as
+  `deepin-gtk-theme-25.3.7-3`.
+
 ## util-dfm
 
 - `src/dfm-burn/dfm-burn-lib/private/dsm3hash.cpp` calls `EVP_sm3()`.
